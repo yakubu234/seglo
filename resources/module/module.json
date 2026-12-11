@@ -1,0 +1,29 @@
+{
+    "business_type": "grocery_supermarket",
+    "business_type_label": "Grocery & Supermarket",
+    "product_types": [
+        "General",
+        "Combo"
+    ],
+    "modules": {
+        "warranty_guarantee": false,
+        "pull_low_stock": true,
+        "booking": false,
+        "rack": false,
+        "pharmacy_information": true,
+        "fiscal_printer": true,
+        "weight_scale": true,
+        "double_unit": true,
+        "loyalty_feature": true,
+        "warranty": false,
+        "installment_sale": false,
+        "installment_customer": false,
+        "variation_information": false,
+        "variation_attribute": false,
+        "multiple_currency": true,
+        "denomination": true,
+        "fixed_assets": true,
+        "zatca": true,
+        "gst": true
+    }
+}

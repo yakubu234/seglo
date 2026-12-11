@@ -1,0 +1,339 @@
+/* Generally this code for A4 invoice, Default A4 Invoice Format */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600&display=swap');
+
+.invoice-label-ar {
+    font-family: 'Noto Sans Arabic', 'DM Sans', system-ui, sans-serif;
+    font-size: 0.92em;
+    line-height: 1.25;
+}
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 15px;
+    color: black;
+    width: 794px;
+    margin: 0 auto !important;
+    padding: 30px;
+}
+h1, h2, h3, h4 {
+    margin: 0;
+    padding: 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.header-table td:first-child {
+    vertical-align: top;
+}
+.logo {
+    width: 200px;
+}
+.invoice-multi-currency-notes {
+    text-align: center;
+}
+.section-title {
+    background: #f2f2f2;
+    padding: 6px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.items-table th {
+    background: #f5f5f5;
+    border: 1px solid black;
+    padding: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+.items-table td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+.items-table th.col-first,
+.items-table td.col-first {
+    text-align: left;
+}
+.items-table th.col-amount,
+.items-table td.col-amount {
+    text-align: center;
+}
+.items-table th.col-last,
+.items-table td.col-last {
+    text-align: right;
+}
+.summary-table tr td:last-child {
+    text-align: right;
+    width: 120px;
+}
+.grand-total {
+    font-size: 14px;
+    font-weight: bold;
+    background: #f5f5f5;
+}
+.grand-total td {
+    padding: 5px;
+    border-radius: 2px;
+}
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 14px;
+    color: black;
+}
+.notes {
+    margin-top: 10px;
+    font-size: 14px;
+}
+.heading-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.print-btn {
+    background-color: #087f82;
+    color: white;
+    padding: 20px
+}
+.text-right {
+    text-align: right !important;
+}
+.text-left {
+    text-align: left !important;
+}
+.text-center {
+    text-align: center !important;
+}
+.invoice-qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.invoice-qr-container h6 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.invoice-item-warranty-guarantee {
+    margin-top: 4px;
+    font-size: 10px;
+    color: black;
+    line-height: 1.35;
+}
+.invoice-item-warranty-guarantee .invoice-wg-compact {
+    display: block;
+    font-size: 0.95em;
+}
+.invoice-56mm .invoice-item-warranty-guarantee {
+    margin-top: 2px;
+    font-size: 9px;
+}
+.invoice-56mm .invoice-item-warranty-guarantee .invoice-wg-compact {
+    font-size: 9px;
+}
+
+/* A5 Invoice Format */
+body.a5-invoice {
+    font-size: 14px !important;
+    width: 559px !important;
+    padding: 12px 10px !important;
+}
+.a5-invoice .items-table td {
+    padding: 4px;
+    font-size: 12px;
+}
+.a5-invoice .items-table th {
+    padding: 4px;
+    font-size: 12px;
+}
+.a5-invoice p {
+    font-size: 14px;
+}
+.a5-invoice .heading-title {
+    font-size: 14px;
+}
+
+
+/* Letterhead Invoice Format */
+body.letterhead-invoice {
+    font-size: 15px !important;
+}
+.letterhead-invoice .items-table td {
+    padding: 4px;
+    font-size: 13px;
+}
+.letterhead-invoice .items-table th {
+    padding: 4px;
+    font-size: 13px;
+}
+.letterhead-invoice p {
+    font-size: 15px;
+}
+.letterhead-invoice .heading-title {
+    font-size: 15px;
+}
+
+
+/* 56mm and 80mm Invoice Format */
+body.invoice-56mm {
+    font-size: 14px !important;
+}
+.invoice-56mm .items-table td {
+    padding: 4px;
+    font-size: 10px;
+}
+.invoice-56mm .items-table th {
+    padding: 4px;
+    font-size: 10px;
+}
+.invoice-56mm p {
+    font-size: 12px;
+}
+.invoice-56mm .heading-title {
+    font-size: 14px;
+}
+.invoice-56mm .company-info {
+    text-align: center !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.invoice-56mm .company-info h2 {
+    margin-top: 10px;
+}
+.invoice-56mm .customer-sale-info td {
+    font-size: 12px;
+    vertical-align: top;
+}
+.invoice-56mm .items-table th,
+.invoice-56mm .items-table td {
+    border: none;
+    border-top: 1px dashed black;
+    border-bottom: 1px dashed black;
+}
+.invoice-56mm .summary-table tr td {
+    font-size: 12px;
+}
+@media print {
+    body.a5-invoice {
+        width: 559px !important;
+    }
+    table tfoot { 
+        display: table-row-group; 
+    }
+    table{
+        page-break-inside: auto;
+    }
+    table tr{
+        page-break-inside: avoid;
+        page-break-after: auto
+    }
+    .print-btn { display: none; }
+}
+
+
+
+/* New A4 Design */
+.a4-invoice .invoice-info {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+}
+.a4-invoice .invoice-info .heading-title{
+    font-size: 24px;
+    margin-bottom: 0;
+    display: block;
+    border-bottom: 2px solid black;
+    flex-grow: 1;
+}
+.a4-invoice .invoice-info-text {
+    flex-grow: 1;
+}
+.a4-invoice .invoice-info-text-content {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+.a4-invoice .invoice-info-text-content p:not(:last-child)::after {
+    content: ',';
+    margin-right: 5px;
+}
+
+.a4-invoice .invoice-heading-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.a4-invoice .invoice-heading {
+    display: inline-flex;
+    justify-content: center;
+    border: 1px dashed black;
+    font-size: 24px;
+    padding: 3px 20px;
+    font-weight: 700;
+    line-height: 25px;
+    border-radius: 5px;
+}
+
+.a4-invoice .info-table tr td, .a4-invoice .summary-table tr td {
+    line-height: 16px;
+    font-size: 14px;
+}
+.a4-invoice .heading-title {
+    font-size: 18px;
+}
+
+.a4-invoice .items-table td, .a4-invoice .items-table th {
+    padding: 2px;
+    font-size: 14px;
+}
+.a4-invoice .grand-total td {
+    font-size: 18px;
+}
+.a4-invoice .items-table thead th:first-child, .a4-invoice .items-table tbody td:first-child {
+    text-align: center;
+}
+.a4-invoice .invoice-signature-block {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* A4: repeating signature row via <tfoot> (print engines reserve space; avoids fixed footer hiding rows) */
+.a4-invoice .invoice-signature-tfoot-cell {
+    border: none !important;
+    padding: 12px 8px 8px;
+    vertical-align: bottom;
+}
+.a4-invoice .invoice-signature-block--tfoot-only {
+    margin-top: 70px;
+}
+.a4-invoice .invoice-a4-summary-cell {
+    border: none !important;
+    padding: 8px 0 0;
+    vertical-align: top;
+}
+.a4-invoice .invoice-a4-summary-row {
+    page-break-inside: avoid;
+}
+
+@media print {
+    html body.a4-invoice .items-table > tfoot.invoice-signature-tfoot {
+        display: table-footer-group !important;
+    }
+}
+.a4-invoice .invoice-a4-summary-row td {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+.a4-invoice .summary-table tbody:first-child td {
+    text-align: left;
+    padding-left: 5px;
+}
+
+.a4-invoice .outer-td {
+    border: none;
+}
