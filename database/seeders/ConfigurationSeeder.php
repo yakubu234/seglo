@@ -15,7 +15,7 @@ class ConfigurationSeeder extends Seeder
 {
     public function run()
     {
-        Company::create([
+        Company::firstOrCreate(['id' => 1], [
             'business_name' => 'Fresh Mart',
             'short_name' => 'F M',
             'email' => 'admin@seglo.test',
@@ -51,19 +51,15 @@ class ConfigurationSeeder extends Seeder
             'del_status' => 'Live'
         ]);
 
-        Customer::create([
-            'name' => 'Walk-in Customer',
-            'company_id' => 1,
+        Customer::firstOrCreate(['name' => 'Walk-in Customer', 'company_id' => 1], [
             'del_status' => 'Live'
         ]);
-        Outlet::create([
+        Outlet::firstOrCreate(['outlet_code' => '000001', 'company_id' => 1], [
             'outlet_name' => 'ABC',
-            'outlet_code' => '000001',
             'phone' => '01709-098765',
             'email' => 'abc@email.com',
             'address' => 'Uttara, Dhaka',
             'user_id' => 1,
-            'company_id' => 1,
             'del_status' => 'Live'
         ]);
 
@@ -76,20 +72,18 @@ class ConfigurationSeeder extends Seeder
         ];
 
         foreach ($paymentMethods as $index => $method) {
-            PaymentMethod::create([
-                'name' => $method['name'],
+            PaymentMethod::firstOrCreate(['name' => $method['name'], 'company_id' => 1], [
                 'account_type' => $method['account_type'],
                 'status' => 'Enable',
                 'is_deletable' => 'No',
                 'sort_id' => $index + 1,
-                'company_id' => 1,
                 'del_status' => 'Live'
             ]);
         }
 
 
 
-        TimeZone::insert([
+        TimeZone::insertOrIgnore([
             ['id' => 1, 'country_code' => 'AD', 'zone_name' => 'Europe/Andorra', 'del_status' => 'Live'],
             ['id' => 2, 'country_code' => 'AE', 'zone_name' => 'Asia/Dubai', 'del_status' => 'Live'],
             ['id' => 3, 'country_code' => 'AF', 'zone_name' => 'Asia/Kabul', 'del_status' => 'Live'],
