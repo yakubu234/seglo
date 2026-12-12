@@ -440,6 +440,6 @@
 <script>
     window.EXISTING_PURCHASE_PAYMENTS = @json($existingPayments);
 </script>
-<input type="hidden" id="variation_child_items_url" value="{{ route('quotation.variation-child-items') }}">
+<input type="hidden" id="variation_child_items_url" value="{{ route('purchase.variation-child-items') }}">
 <script src="{{ asset('public/backend_assets/js/pages_js/add_purchase.js') }}?v={{ @filemtime(public_path('backend_assets/js/pages_js/add_purchase.js')) ?: time() }}"></script>
 @endpush

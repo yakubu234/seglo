@@ -33,6 +33,15 @@ use Modules\Report\Services\ProfitLossReportService;
 
 class ReportController extends Controller
 {
+    /**
+     * Reports landing (/reports). Report breadcrumbs link here; individual
+     * reports are listed in the sidebar, so send users to the dashboard.
+     */
+    public function index()
+    {
+        return redirect()->route('dashboard');
+    }
+
     // ==================== Report View Methods ====================
 
     /**

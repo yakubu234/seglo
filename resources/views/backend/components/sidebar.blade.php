@@ -46,11 +46,13 @@
             <div>{{ __('Pricing Plans') }}</div>
           </a>
         </li>
+        @if(Route::has('saas.admin.companies.index'))
         <li class="menu-item {{ request()->routeIs('saas.admin.companies.*') ? 'active' : '' }}">
           <a href="{{ route('saas.admin.companies.index') }}" class="menu-link">
             <div>{{ __('Companies') }}</div>
           </a>
         </li>
+        @endif
         @if(Route::has('saas.admin.contacts.index'))
         <li class="menu-item {{ request()->routeIs('saas.admin.contacts.*') ? 'active' : '' }}">
           <a href="{{ route('saas.admin.contacts.index') }}" class="menu-link">
