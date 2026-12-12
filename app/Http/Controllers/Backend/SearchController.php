@@ -502,37 +502,37 @@ class SearchController extends Controller
             ],
             [
                 'name' => __('Add') . ' ' . __('Deposit') . '/' . __('Withdraw'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('deposit-withdraw.create')
             ],
             [
                 'name' => __('List') . ' ' . __('Deposit') . '/' . __('Withdraw'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('deposit-withdraw.index')
             ],
             [
                 'name' => __('Account') . ' ' . __('Balance'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('accounting.reports.account-balance.view')
             ],
             [
                 'name' => __('Account') . ' ' . __('Statement'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('accounting.reports.account-statement.view')
             ],
             [
                 'name' => __('Balance') . ' ' . __('Sheet'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('accounting.reports.balance-sheet.view')
             ],
             [
                 'name' => __('Trial') . ' ' . __('Balance'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('accounting.reports.trial-balance.view')
             ],
             [
                 'name' => __('Transaction') . ' ' . __('History'),
-                'icon' => 'tabler-receipt-dollar',
+                'icon' => 'tabler-receipt',
                 'url' => $this->safeRoute('accounting.reports.transaction-history.view')
             ]
         ];

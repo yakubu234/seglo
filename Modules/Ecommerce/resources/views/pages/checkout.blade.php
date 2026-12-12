@@ -56,7 +56,7 @@
                                     <div class="flex-1">
                                         <p class="font-semibold text-slate-900">{{ $item['name'] }}</p>
                                         <p class="mt-1 text-sm text-slate-500">Qty: {{ $item['qty'] }}</p>
-                                        <p class="mt-1 text-sm font-bold text-brand-700">${{ number_format($item['price'] * $item['qty'], 2) }}</p>
+                                        <p class="mt-1 text-sm font-bold text-brand-700">₦{{ number_format($item['price'] * $item['qty'], 2) }}</p>
                                     </div>
                                 </div>
                             @endforeach
@@ -157,7 +157,7 @@
                                             <option value="{{ $area->id }}"
                                                     data-amount="{{ (float) $area->amount }}"
                                                     @selected((string) old('delivery_area_id') === (string) $area->id)>
-                                                {{ $area->name }} — ${{ number_format((float) $area->amount, 2) }}
+                                                {{ $area->name }} — ₦{{ number_format((float) $area->amount, 2) }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -247,14 +247,14 @@
                         @foreach($cartItems as $item)
                             <div class="flex justify-between gap-3">
                                 <span class="text-slate-600">{{ $item['name'] }} × {{ $item['qty'] }}</span>
-                                <span class="font-medium text-slate-900">${{ number_format($item['price'] * $item['qty'], 2) }}</span>
+                                <span class="font-medium text-slate-900">₦{{ number_format($item['price'] * $item['qty'], 2) }}</span>
                             </div>
                         @endforeach
                         <div class="border-t border-slate-200 pt-3">
-                            <div class="flex justify-between text-slate-600"><span>{{ __('Subtotal') }}</span><span>${{ number_format($subtotal, 2) }}</span></div>
-                            <div class="mt-2 flex justify-between text-slate-600"><span>{{ __('Tax') }}</span><span>${{ number_format($tax, 2) }}</span></div>
-                            <div id="summaryShippingRow" class="mt-2 flex justify-between text-slate-600"><span>{{ __('Shipping') }}</span><span id="summaryShipping">${{ number_format(0, 2) }}</span></div>
-                            <div class="mt-3 flex justify-between text-base font-bold text-slate-900"><span>{{ __('Total') }}</span><span id="summaryTotal">${{ number_format($subtotal + $tax, 2) }}</span></div>
+                            <div class="flex justify-between text-slate-600"><span>{{ __('Subtotal') }}</span><span>₦{{ number_format($subtotal, 2) }}</span></div>
+                            <div class="mt-2 flex justify-between text-slate-600"><span>{{ __('Tax') }}</span><span>₦{{ number_format($tax, 2) }}</span></div>
+                            <div id="summaryShippingRow" class="mt-2 flex justify-between text-slate-600"><span>{{ __('Shipping') }}</span><span id="summaryShipping">₦{{ number_format(0, 2) }}</span></div>
+                            <div class="mt-3 flex justify-between text-base font-bold text-slate-900"><span>{{ __('Total') }}</span><span id="summaryTotal">₦{{ number_format($subtotal + $tax, 2) }}</span></div>
                         </div>
                     </div>
                 </aside>

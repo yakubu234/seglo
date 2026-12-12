@@ -447,7 +447,7 @@
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14M5 12h14"/></svg>
                                 </button>
                             </div>
-                            <p class="ec-cart-item-price mt-1.5">{{ function_exists('formatAmount') ? formatAmount($lineTotal) : ('$' . number_format($lineTotal, 2)) }}</p>
+                            <p class="ec-cart-item-price mt-1.5">{{ function_exists('formatAmount') ? formatAmount($lineTotal) : ('₦' . number_format($lineTotal, 2)) }}</p>
                         </div>
                         <button type="button" class="remove-cart-item h-fit rounded-full p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" data-product-id="{{ $item['id'] }}" aria-label="{{ __('Remove item') }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-trash">
@@ -465,12 +465,12 @@
                 <p id="emptyCartMessage" class="{{ !empty($cartItems) ? 'hidden' : '' }} rounded-lg border border-dashed border-slate-300 p-4 text-center text-[0.95rem] text-slate-500">{{ __('Your cart is empty') }}</p>
             </div>
             <div class="border-t border-slate-200 bg-white p-5">
-                <div class="ec-cart-summary-row mb-2"><span>{{ __('Subtotal') }}</span><span id="cartSubtotal">${{ number_format($cartSubtotal ?? 0, 2) }}</span></div>
+                <div class="ec-cart-summary-row mb-2"><span>{{ __('Subtotal') }}</span><span id="cartSubtotal">₦{{ number_format($cartSubtotal ?? 0, 2) }}</span></div>
                 <div class="ec-cart-summary-row mb-2">
-                    <span>{{ __('Tax') }} <span id="cartTaxInclusiveNote" class="{{ (($cartTaxInclusive ?? 0) > 0) ? '' : 'hidden' }} text-slate-400">({{ __('Incl.') }} <span id="cartTaxInclusive">{{ function_exists('formatAmount') ? formatAmount($cartTaxInclusive ?? 0) : ('$' . number_format($cartTaxInclusive ?? 0, 2)) }}</span>)</span></span>
-                    <span id="cartTax">{{ function_exists('formatAmount') ? formatAmount($cartTax ?? 0) : ('$' . number_format($cartTax ?? 0, 2)) }}</span>
+                    <span>{{ __('Tax') }} <span id="cartTaxInclusiveNote" class="{{ (($cartTaxInclusive ?? 0) > 0) ? '' : 'hidden' }} text-slate-400">({{ __('Incl.') }} <span id="cartTaxInclusive">{{ function_exists('formatAmount') ? formatAmount($cartTaxInclusive ?? 0) : ('₦' . number_format($cartTaxInclusive ?? 0, 2)) }}</span>)</span></span>
+                    <span id="cartTax">{{ function_exists('formatAmount') ? formatAmount($cartTax ?? 0) : ('₦' . number_format($cartTax ?? 0, 2)) }}</span>
                 </div>
-                <div class="ec-cart-summary-total"><span>{{ __('Total') }}</span><span id="cartTotal">${{ number_format($cartTotal ?? 0, 2) }}</span></div>
+                <div class="ec-cart-summary-total"><span>{{ __('Total') }}</span><span id="cartTotal">₦{{ number_format($cartTotal ?? 0, 2) }}</span></div>
                 <button id="proceedToCheckoutBtn" type="button"
                         data-logged-in="{{ !empty($isEcommerceCustomer) ? '1' : '0' }}"
                         data-is-admin="{{ !empty($isBackendAdmin) ? '1' : '0' }}"
@@ -720,7 +720,7 @@
         window.formatEcommerceMoney = function (amount) {
             const cfg = window.ecommerceCart?.money || {};
             const precision = Math.max(0, Number(cfg.precision ?? 2));
-            const currency = String(cfg.currency ?? '$');
+            const currency = String(cfg.currency ?? '₦');
             const position = cfg.currency_position || 'Before Amount';
             let thousand = cfg.thousands_separator ?? ',';
             let decimal = cfg.decimals_separator ?? '.';

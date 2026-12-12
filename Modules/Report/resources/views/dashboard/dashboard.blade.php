@@ -159,7 +159,7 @@
                     <li class="d-flex align-items-center mb-5">
                         <div class="me-4">
                         <span class="badge bg-label-success rounded p-1_5"
-                            ><i class="icon-base ti tabler-currency-dollar icon-md"></i
+                            ><i class="icon-base ti tabler-currency-naira icon-md"></i
                         ></span>
                         </div>
                         <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">

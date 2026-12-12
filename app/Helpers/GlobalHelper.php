@@ -155,7 +155,7 @@ if (!function_exists('numberFormatWithCurrency')) {
         $decimals_separator = session('company.decimals_separator', '.');
         $thousands_separator = session('company.thousands_separator', ',');
         $currency_position = session('company.currency_position', 'Before Amount');
-        $currency = session('company.currency', '$');
+        $currency = session('company.currency', '₦');
         $formattedAmount = number_format((float)$amount, (int)$precision, $decimals_separator, $thousands_separator);
         $isBangladesh = false;
         $currencySpan = $isBangladesh ? '<span class="currency_show">' . $currency . '</span>' : $currency;
@@ -271,7 +271,7 @@ if (!function_exists('companyAmountSettings')) {
         }
 
         return $cached = [
-            'currency' => '$',
+            'currency' => '₦',
             'currency_position' => 'Before Amount',
             'precision' => 2,
             'thousands_separator' => ',',

@@ -152,7 +152,7 @@
       },
       {
         "name": "eCommerce - Settings Store Payments",
-        "icon": "tabler-currency-dollar",
+        "icon": "tabler-currency-naira",
         "url": "app-ecommerce-settings-payments.html"
       },
       {
@@ -436,7 +436,7 @@
       },
       {
         "name": "Pricing Front",
-        "icon": "tabler-currency-dollar",
+        "icon": "tabler-currency-naira",
         "url": "../front-pages/pricing-page.html"
       },
       {

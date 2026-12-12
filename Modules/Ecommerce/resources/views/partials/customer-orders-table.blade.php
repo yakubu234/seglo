@@ -49,7 +49,7 @@
                             <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $orderTone[$ord] ?? 'bg-slate-100 text-slate-700' }}">{{ __($ord) }}</span>
                         </td>
                         <td class="px-5 py-3 text-right font-semibold text-slate-900">
-                            {{ function_exists('formatAmount') ? formatAmount($order['amount']) : ('$' . number_format((float) $order['amount'], 2)) }}
+                            {{ function_exists('formatAmount') ? formatAmount($order['amount']) : ('₦' . number_format((float) $order['amount'], 2)) }}
                         </td>
                         <td class="px-5 py-3 text-right">
                             @if($canCancel && !empty($order['encrypted_id']))

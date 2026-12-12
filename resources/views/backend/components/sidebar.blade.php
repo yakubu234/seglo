@@ -965,7 +965,7 @@
     @if(Auth::user()->can('deposit_withdraw-list') || Auth::user()->can('deposit_withdraw-create'))
     <li class="menu-item {{ (request()->is('deposit-withdraw*') || request()->is('account-reports/account-balance/view') || request()->is('account-reports/balance-sheet/view') || request()->is('account-reports/account-statement/view') || request()->is('account-reports/transaction-history/view') || request()->is('account-reports/trial-balance/view')) ? 'active open' : '' }}">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon icon-base ti tabler-receipt-dollar"></i>
+        <i class="menu-icon icon-base ti tabler-receipt"></i>
         <div>{{ __('Accounting') }}</div>
       </a>
       <ul class="menu-sub">

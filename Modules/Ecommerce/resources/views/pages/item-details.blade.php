@@ -12,7 +12,7 @@
             $galleryImages = [$mainImage];
         }
         $money = function ($amount) {
-            return function_exists('formatAmount') ? formatAmount($amount) : ('$' . number_format((float) $amount, 2));
+            return function_exists('formatAmount') ? formatAmount($amount) : ('₦' . number_format((float) $amount, 2));
         };
         $productImage = function ($product) {
             return !empty($product['image_is_url'])
@@ -497,7 +497,7 @@
 
             const money = (amount) => window.formatEcommerceMoney
                 ? window.formatEcommerceMoney(amount)
-                : `$${Number(amount || 0).toFixed(2)}`;
+                : `₦${Number(amount || 0).toFixed(2)}`;
 
             const setAvailability = (state) => {
                 if (!availabilityEl) return;

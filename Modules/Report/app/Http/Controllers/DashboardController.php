@@ -352,7 +352,7 @@ class DashboardController extends Controller
                     'description' => 'Sale Invoice: ' . ($sale->sale_no ?? '-'),
                     'amount' => floatval($sale->total_payable ?? 0),
                     'is_positive' => true,
-                    'icon' => 'tabler-currency-dollar',
+                    'icon' => 'tabler-currency-naira',
                     'badge_class' => 'bg-label-success',
                     'text_class' => 'text-success',
                     'date' => $sale->created_at

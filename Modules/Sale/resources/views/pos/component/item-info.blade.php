@@ -195,7 +195,7 @@
                         <label class="form-label">{{ __('Discount') }}</label>
                         <div class="input-group">
                             <select class="form-select" id="pos_item_info_discount_type" style="max-width: 100px;">
-                                <option value="fixed">$</option>
+                                <option value="fixed">₦</option>
                                 <option value="percentage">%</option>
                             </select>
                             <input type="text" id="pos_item_info_discount" 

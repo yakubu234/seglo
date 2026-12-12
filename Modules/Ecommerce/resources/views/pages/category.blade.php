@@ -16,7 +16,7 @@
         $productBadge = $productBadge ?? null;
         $productBadgeClass = $productBadgeClass ?? 'ec-badge-sale';
         $money = function ($amount) {
-            return function_exists('formatAmount') ? formatAmount($amount) : ('$' . number_format((float) $amount, 2));
+            return function_exists('formatAmount') ? formatAmount($amount) : ('₦' . number_format((float) $amount, 2));
         };
         $productImage = function ($product) {
             return !empty($product['image_is_url'])
@@ -77,7 +77,7 @@
                         <div class="mt-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-3">
                             <div class="mb-3 flex items-center justify-between text-xs font-semibold text-slate-600">
                                 <span>{{ __('Selected') }}</span>
-                                <span>$<span id="rangeValueMin">{{ $minPrice }}</span> - $<span id="rangeValueMax">{{ $maxPrice }}</span></span>
+                                <span>₦<span id="rangeValueMin">{{ $minPrice }}</span> - ₦<span id="rangeValueMax">{{ $maxPrice }}</span></span>
                             </div>
                             <div class="relative mb-4">
                                 <div id="rangeTrack" class="absolute left-0 right-0 top-2 h-2 rounded-full bg-slate-200"></div>

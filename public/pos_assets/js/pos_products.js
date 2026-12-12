@@ -2210,7 +2210,7 @@ class POSProductsDisplay {
             if (discountType === 'percentage') {
                 promotionDetails = `${discountValue}% discount`;
             } else {
-                promotionDetails = `${discountValue} ${this.companySessionData.currency_symbol || '$'} discount`;
+                promotionDetails = `${discountValue} ${this.companySessionData.currency_symbol || '₦'} discount`;
             }
             $('#pos_item_info_promotion_details').text(promotionDetails);
             
@@ -2239,7 +2239,7 @@ class POSProductsDisplay {
             if (promotion.discount_type === 'percentage') {
                 promotionDetails = `${promotion.discount}% discount with coupon code: ${promotion.coupon_code || 'N/A'}`;
             } else {
-                promotionDetails = `${promotion.discount} ${this.companySessionData.currency_symbol || '$'} discount with coupon code: ${promotion.coupon_code || 'N/A'}`;
+                promotionDetails = `${promotion.discount} ${this.companySessionData.currency_symbol || '₦'} discount with coupon code: ${promotion.coupon_code || 'N/A'}`;
             }
             $('#pos_item_info_promotion_details').text(promotionDetails);
         } else if (promotion.type === '3') {

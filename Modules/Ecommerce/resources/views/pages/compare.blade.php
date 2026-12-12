@@ -53,8 +53,8 @@
                         <td class="px-4 py-3 font-medium text-slate-700">Price</td>
                         @foreach($compareProducts as $product)
                             <td class="px-4 py-3">
-                                <p class="font-semibold text-brand-700">${{ number_format($product['price'], 2) }}</p>
-                                <p class="text-xs text-slate-400 line-through">${{ number_format($product['old_price'], 2) }}</p>
+                                <p class="font-semibold text-brand-700">₦{{ number_format($product['price'], 2) }}</p>
+                                <p class="text-xs text-slate-400 line-through">₦{{ number_format($product['old_price'], 2) }}</p>
                             </td>
                         @endforeach
                     </tr>

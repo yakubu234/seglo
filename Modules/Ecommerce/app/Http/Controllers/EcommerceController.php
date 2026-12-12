@@ -512,7 +512,7 @@ class EcommerceController extends Controller
         $payload = $this->paginateOfferProducts($sale, $page, $perPage);
 
         $money = function ($amount) {
-            return function_exists('formatAmount') ? formatAmount($amount) : ('$' . number_format((float) $amount, 2));
+            return function_exists('formatAmount') ? formatAmount($amount) : ('₦' . number_format((float) $amount, 2));
         };
         $productImage = function ($product) {
             return ! empty($product['image_is_url'])
@@ -660,7 +660,7 @@ class EcommerceController extends Controller
         $payload = $this->buildCatalogPayload($request, $meta, $page, 15);
 
         $money = function ($amount) {
-            return function_exists('formatAmount') ? formatAmount($amount) : ('$' . number_format((float) $amount, 2));
+            return function_exists('formatAmount') ? formatAmount($amount) : ('₦' . number_format((float) $amount, 2));
         };
         $productImage = function ($product) {
             return ! empty($product['image_is_url'])

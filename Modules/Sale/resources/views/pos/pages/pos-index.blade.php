@@ -204,7 +204,7 @@
                             <div class="discount-input-group">
                                 <span class="show-total-discount-value"></span>
                                 <select class="discount-type-select" id="pos-cart-discount-type">
-                                    <option value="fixed">$</option>
+                                    <option value="fixed">₦</option>
                                     <option value="percentage">%</option>
                                 </select>
                                 <input type="text" class="pos-summary-input" id="pos-cart-discount-input" value="0" min="0">

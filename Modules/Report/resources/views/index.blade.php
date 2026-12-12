@@ -96,7 +96,7 @@
         <div class="col-md-4 col-lg-3">
             <div class="card h-100">
                 <div class="card-body text-center">
-                    <i class="ti tabler-currency-dollar mb-3" style="font-size: 3rem; color: #696cff;"></i>
+                    <i class="ti tabler-currency-naira mb-3" style="font-size: 3rem; color: #696cff;"></i>
                     <h5 class="card-title">{{ __('Due Sale Report') }}</h5>
                     <a href="{{ route('report.due-sale-report.view') }}" class="btn btn-primary btn-sm">
                         {{ __('View Report') }}
@@ -445,7 +445,7 @@
         <div class="col-md-4 col-lg-3">
             <div class="card h-100">
                 <div class="card-body text-center">
-                    <i class="ti tabler-currency-dollar mb-3" style="font-size: 3rem; color: #71dd37;"></i>
+                    <i class="ti tabler-currency-naira mb-3" style="font-size: 3rem; color: #71dd37;"></i>
                     <h5 class="card-title">{{ __('Income Report') }}</h5>
                     <a href="{{ route('report.income-report.view') }}" class="btn btn-primary btn-sm">
                         {{ __('View Report') }}

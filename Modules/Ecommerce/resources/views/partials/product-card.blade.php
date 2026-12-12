@@ -1,6 +1,6 @@
 @php
     $money = $money ?? function ($amount) {
-        return function_exists('formatAmount') ? formatAmount($amount) : ('$' . number_format((float) $amount, 2));
+        return function_exists('formatAmount') ? formatAmount($amount) : ('₦' . number_format((float) $amount, 2));
     };
     $productImage = $productImage ?? function ($product) {
         return !empty($product['image_is_url'])

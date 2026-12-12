@@ -22,7 +22,7 @@ class ConfigurationSeeder extends Seeder
             'phone' => '+880 18 123 91633',
             'date_format' => 'Y/m/d',       
             'zone_name' => 'Asia/Dhaka',
-            'currency' => '$',
+            'currency' => '₦',
             'currency_position' => 'Before Amount',
             'precision' => '2',
             'default_customer' => '1',

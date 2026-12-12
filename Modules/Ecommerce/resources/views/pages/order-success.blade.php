@@ -25,15 +25,15 @@
                 @foreach($order['items'] as $item)
                     <div class="flex justify-between border-b border-slate-100 py-2">
                         <span>{{ $item['name'] }} × {{ $item['qty'] }}</span>
-                        <span class="font-medium text-slate-900">${{ number_format($item['price'] * $item['qty'], 2) }}</span>
+                        <span class="font-medium text-slate-900">₦{{ number_format($item['price'] * $item['qty'], 2) }}</span>
                     </div>
                 @endforeach
-                <div class="flex justify-between pt-2"><span>{{ __('Subtotal') }}</span><span>${{ number_format($order['subtotal'] ?? 0, 2) }}</span></div>
-                <div class="flex justify-between"><span>{{ __('Tax') }}</span><span>${{ number_format($order['tax'] ?? 0, 2) }}</span></div>
-                <div class="flex justify-between"><span>{{ __('Shipping') }}</span><span>${{ number_format($order['shipping'] ?? 0, 2) }}</span></div>
+                <div class="flex justify-between pt-2"><span>{{ __('Subtotal') }}</span><span>₦{{ number_format($order['subtotal'] ?? 0, 2) }}</span></div>
+                <div class="flex justify-between"><span>{{ __('Tax') }}</span><span>₦{{ number_format($order['tax'] ?? 0, 2) }}</span></div>
+                <div class="flex justify-between"><span>{{ __('Shipping') }}</span><span>₦{{ number_format($order['shipping'] ?? 0, 2) }}</span></div>
                 <div class="flex justify-between pt-3 text-base font-bold text-slate-900">
                     <span>{{ __('Total') }}</span>
-                    <span>${{ number_format($order['total'], 2) }}</span>
+                    <span>₦{{ number_format($order['total'], 2) }}</span>
                 </div>
             </div>
             <a href="{{ route('ecommerce.home') }}" class="ec-btn ec-btn-primary mt-8">

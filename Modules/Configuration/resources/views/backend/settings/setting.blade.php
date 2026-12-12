@@ -112,7 +112,7 @@
                         @if(!lp_is_bd() && auth()->user()->isSaaSModuleAdmin())
                         <li class="nav-item mb-1">
                             <a class="nav-link waves-effect waves-light {{ request()->route('tab') == 'whitelabel_setting' ? 'active' : '' }}" href="{{ route('setting', 'whitelabel_setting') }}">
-                                <i class="icon-base ti tabler-world-dollar icon-sm me-1_5"></i>
+                                <i class="icon-base ti tabler-currency-naira icon-sm me-1_5"></i>
                                 <span class="align-middle">{{ __('Whitelabel Setting') }}</span>
                             </a>
                         </li>

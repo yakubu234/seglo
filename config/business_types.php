@@ -144,9 +144,9 @@ return [
         ],
         'multiple_currency' => [
             'purpose' => 'Lets POS accept and display multiple currencies with exchange rates for sales and reporting.',
-            'when_needed' => 'Enable if you sell in USD/EUR/local currency, serve tourists, or operate near borders with mixed currency payments.',
+            'when_needed' => 'Enable if you sell in NGN/EUR/local currency, serve tourists, or operate near borders with mixed currency payments.',
             'purpose_bn' => 'POS-এ একাধিক মুদ্রা exchange rate সহ গ্রহণ ও প্রদর্শন করে।',
-            'when_needed_bn' => 'USD/EUR/স্থানীয় মুদ্রায় বিক্রি, পর্যটক গ্রাহক, বা সীমান্তবর্তী mixed currency পেমেন্টে চালু করুন।',
+            'when_needed_bn' => 'NGN/EUR/স্থানীয় মুদ্রায় বিক্রি, পর্যটক গ্রাহক, বা সীমান্তবর্তী mixed currency পেমেন্টে চালু করুন।',
         ],
         'denomination' => [
             'purpose' => 'Tracks cash by denomination (notes/coins) at register open/close for accurate cash drawer reconciliation.',
