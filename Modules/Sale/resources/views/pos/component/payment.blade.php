@@ -37,24 +37,11 @@
                             @endphp
                             @if(isset($payment_methods) && count($payment_methods) > 0)
                                 @foreach($payment_methods as $method)
-                                    @php
-                                        $gatewayName = null;
-                                        if ($method->configuration && is_array($method->configuration)) {
-                                            // Support both new nested structure and old flat structure
-                                            $gatewayName = $method->configuration['gateway'] ?? null;
-                                            
-                                            // If no gateway key, try to detect from account_type
-                                            if (!$gatewayName && in_array($method->account_type, ['Stripe', 'Paypal', 'Razorpay', 'Paystack', 'Paytm', 'Flutterwave', 'SslCommerz', 'Mollie', 'Senangpay', 'Bkash', 'Mercadopago', 'Cashfree', 'Payfast', 'Skrill', 'PhonePe', 'Telr', 'Iyzico', 'Pesapal', 'Midtrans', 'MyFatoorah', 'EasyPaisa', 'Mpesa'])) {
-                                                $gatewayName = strtolower($method->account_type);
-                                            }
-                                        }
-                                    @endphp
                                     <button type="button" 
                                             class="btn btn-outline-primary w-100 payment-method-btn" 
                                             data-payment-id="{{ $method->id }}"
                                             data-payment-name="{{ $method->name }}"
                                             data-account-type="{{ $method->account_type }}"
-                                            data-gateway-name="{{ $gatewayName }}"
                                             data-default="{{ $default_payment_method == $method->id ? 'Yes' : 'No' }}">
                                         {{ $method->name }}
                                     </button>
@@ -125,18 +112,6 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <!-- Gateway Payment Element (Dynamic - Stripe, PayPal, etc.) -->
-                            <div class="gateway-payment-section mb-4" id="gateway-payment-wrapper" style="display: none;">
-                                <h6 class="mb-3" id="gateway-payment-title">{{ __('Card Payment') }}</h6>
-                                <div id="gateway-payment-element" class="mb-3">
-                                    <!-- Gateway payment forms will be mounted here dynamically -->
-                                </div>
-                                <button type="button" class="btn btn-primary w-100" id="gateway-confirm-payment-btn" style="display: none;">
-                                    <i class="icon-base ti tabler-credit-card me-1"></i>
-                                    <span id="gateway-confirm-btn-text">{{ __('Confirm Payment') }}</span>
-                                </button>
                             </div>
 
                             <!-- Denomination Section (for Cash) -->

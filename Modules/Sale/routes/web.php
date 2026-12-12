@@ -68,7 +68,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('pos/products/{productId}/variations', 'getProductVariations')->name('pos.products.variations');
         Route::get('pos/sale/{saleId}/zatca-status', 'getZatcaStatus')->name('pos.sale.zatca-status');
         Route::post('pos/sale/{saleId}/zatca-retry', 'retryZatcaSubmission')->name('pos.sale.zatca-retry');
-        Route::post('pos/payment-gateway/initialize', 'initializeGatewayPayment')->name('pos.payment.gateway.initialize');
         Route::post('pos/sale', 'saveSale')->name('pos.sale.save')->middleware(['permission:sale-create', 'outlet_set', 'register_open']);
         Route::get('pos/sale/{encryptedId}/for-edit', 'getSaleForEdit')->name('pos.sale.for-edit')->middleware(['permission:sale-edit', 'outlet_set', 'register_open']);
         Route::get('pos/hold/next-hold-no', 'getNextHoldNo')->name('pos.hold.next-hold-no');
@@ -79,30 +78,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('pos/hold/{id}', 'deleteHold')->name('pos.hold.delete');
         Route::get('pos/last-sale', 'getLastSale')->name('pos.last-sale.get')->middleware(['permission:sale-pos', 'outlet_set', 'register_open']);
         
-        // PayPal payment callbacks
-        Route::get('pos/payment/paypal/return', 'handlePayPalReturn')->name('pos.payment.paypal.return');
-        Route::get('pos/payment/paypal/cancel', 'handlePayPalCancel')->name('pos.payment.paypal.cancel');
-        Route::post('pos/payment/paypal/status', 'checkPayPalPaymentStatus')->name('pos.payment.paypal.status');
-        
-        // Paytm payment callbacks
-        Route::post('pos/payment/paytm/callback', 'handlePaytmCallback')->name('pos.payment.paytm.callback');
-        Route::get('pos/payment/paytm/return', 'handlePaytmReturn')->name('pos.payment.paytm.return');
-        
-        // Paystack payment callbacks
-        Route::get('pos/payment/paystack/callback', 'handlePaystackCallback')->name('pos.payment.paystack.callback');
-        Route::get('pos/payment/paystack/return', 'handlePaystackReturn')->name('pos.payment.paystack.return');
-        
-        // Flutterwave payment callbacks
-        Route::get('pos/payment/flutterwave/callback', 'handleFlutterwaveCallback')->name('pos.payment.flutterwave.callback');
-        Route::get('pos/payment/flutterwave/return', 'handleFlutterwaveReturn')->name('pos.payment.flutterwave.return');
-        
-        // MyFatoorah payment callbacks
-        Route::get('pos/payment/myfatoorah/callback', 'handleMyFatoorahCallback')->name('pos.payment.myfatoorah.callback');
-        Route::get('pos/payment/myfatoorah/return', 'handleMyFatoorahReturn')->name('pos.payment.myfatoorah.return');
-        
-        // Mpesa payment callbacks
-        Route::post('pos/payment/mpesa/callback', 'handleMpesaCallback')->name('pos.payment.mpesa.callback');
-        Route::get('pos/payment/mpesa/return', 'handleMpesaReturn')->name('pos.payment.mpesa.return');
     });
     
     // Sale CRUD Routes

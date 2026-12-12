@@ -2,7 +2,6 @@
 
 namespace Modules\Ecommerce\Services;
 
-use App\Facades\PaymentGateway;
 use Illuminate\Support\Facades\DB;
 use Modules\Accounting\Models\PaymentMethod;
 use Modules\Configuration\Models\Outlet;
@@ -255,87 +254,10 @@ class OrderService
             ->where('del_status', 'Live')
             ->where('status', 'Enable')
             ->where('enable_in_online', 'Yes')
+            ->whereNotIn('account_type', PaymentMethod::GATEWAY_ACCOUNT_TYPES)
             ->orderByRaw('COALESCE(sort_id, 999999) ASC')
             ->orderBy('name')
             ->get(['id', 'name', 'account_type', 'configuration', 'enable_in_online', 'status']);
-    }
-
-    public function gatewayKey(?PaymentMethod $method): ?string
-    {
-        if (! $method) {
-            return null;
-        }
-
-        $map = [
-            'Paypal' => 'paypal',
-            'Stripe' => 'stripe',
-            'Razorpay' => 'razorpay',
-            'Paystack' => 'paystack',
-            'Paytm' => 'paytm',
-            'Flutterwave' => 'flutterwave',
-        ];
-
-        return $map[$method->account_type] ?? null;
-    }
-
-    public function isGatewayMethod(?PaymentMethod $method): bool
-    {
-        return in_array($this->gatewayKey($method), ['stripe', 'paypal'], true);
-    }
-
-    public function startGatewayPayment(Sale $sale, PaymentMethod $method, array $customerMeta = []): array
-    {
-        $gateway = $this->gatewayKey($method);
-        if (! $gateway) {
-            throw new \InvalidArgumentException(__('Unsupported payment gateway.'));
-        }
-
-        $metadata = array_merge([
-            'sale_id' => $sale->id,
-            'sale_no' => $sale->sale_no,
-            'customer_id' => $sale->customer_id,
-            'payment_method_id' => $method->id,
-            'ecommerce' => '1',
-            'return_url' => route('ecommerce.payment.' . $gateway . '.return', [
-                'sale' => $sale->id,
-                'payment_method_id' => $method->id,
-            ]),
-            'cancel_url' => route('ecommerce.payment.' . $gateway . '.cancel', [
-                'sale' => $sale->id,
-                'payment_method_id' => $method->id,
-            ]),
-            'customer_email' => $customerMeta['email'] ?? null,
-            'customer_name' => trim(($customerMeta['first_name'] ?? '') . ' ' . ($customerMeta['last_name'] ?? '')),
-            'customer_phone' => $customerMeta['phone'] ?? null,
-        ], $customerMeta);
-
-        $response = PaymentGateway::processPayment(
-            gatewayName: $gateway,
-            amount: (float) $sale->total_payable,
-            currency: 'USD',
-            description: __('Ecommerce order') . ' ' . $sale->sale_no,
-            metadata: $metadata,
-            paymentMethodId: (int) $method->id
-        );
-
-        $data = $response->getData();
-        $payload = [
-            'gateway' => $gateway,
-            'transaction_id' => $response->getTransactionId(),
-            'client_secret' => $data['client_secret'] ?? null,
-            'redirect_url' => $response->getRedirectUrl(),
-            'gateway_response' => $data,
-        ];
-
-        if ($gateway === 'stripe') {
-            $config = PaymentGateway::getGatewayConfig('stripe', (int) $method->id);
-            $payload['publishable_key'] = $config['api_key']
-                ?? $config['publishable_key']
-                ?? $config['public_key']
-                ?? null;
-        }
-
-        return $payload;
     }
 
     /**

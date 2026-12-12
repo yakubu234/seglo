@@ -99,12 +99,7 @@ class PaymentMethodController extends Controller
                 'company_id' => session('company.company_id'),
             ];
             
-            // Handle configuration data if present - restructure by gateway
-            if ($request->has('configuration') && is_array($request->configuration) && !empty(array_filter($request->configuration))) {
-                $storeData['configuration'] = $this->restructureConfiguration($request->configuration, $request->account_type);
-            } else {
-                $storeData['configuration'] = null;
-            }
+            $storeData['configuration'] = null;
             
             PaymentMethod::create($storeData);
             return redirect()->route('payment-method.index')
@@ -170,13 +165,7 @@ class PaymentMethodController extends Controller
                 'updated_at' => now()
             ];
             
-            // Handle configuration data if present - restructure by gateway
-            if ($request->has('configuration') && is_array($request->configuration) && !empty(array_filter($request->configuration))) {
-                $updateData['configuration'] = $this->restructureConfiguration($request->configuration, $request->account_type);
-            } else {
-                // Clear configuration if account_type doesn't require it
-                $updateData['configuration'] = null;
-            }
+            $updateData['configuration'] = null;
             
             $paymentMethod->update($updateData);
             return redirect()->route('payment-method.index')
@@ -258,67 +247,4 @@ class PaymentMethodController extends Controller
             ], 500);
         }
     }
-
-    /**
-     * Restructure configuration from flat to nested by gateway
-     * 
-     * @param array $config Flat configuration array
-     * @param string $accountType Account type (e.g., 'Stripe', 'Paypal')
-     * @return array Nested configuration array
-     */
-    private function restructureConfiguration(array $config, string $accountType): array
-    {
-        // Map account type to gateway name (lowercase)
-        $gatewayMap = [
-            'Paypal' => 'paypal',
-            'Stripe' => 'stripe',
-            'Razorpay' => 'razorpay',
-            'Paystack' => 'paystack',
-            'Paytm' => 'paytm',
-            'Flutterwave' => 'flutterwave',
-            'SslCommerz' => 'sslcommerz',
-            'Mollie' => 'mollie',
-            'Senangpay' => 'senangpay',
-            'Bkash' => 'bkash',
-            'Mercadopago' => 'mercadopago',
-            'Cashfree' => 'cashfree',
-            'Payfast' => 'payfast',
-            'Skrill' => 'skrill',
-            'PhonePe' => 'phonepe',
-            'Telr' => 'telr',
-            'Iyzico' => 'iyzico',
-            'Pesapal' => 'pesapal',
-            'Midtrans' => 'midtrans',
-            'MyFatoorah' => 'myfatoorah',
-            'EasyPaisa' => 'easypaisa',
-        ];
-
-        $gatewayName = $gatewayMap[$accountType] ?? strtolower($accountType);
-        
-        // If configuration is already nested, return as is
-        if (isset($config['gateway']) || (isset($config[$gatewayName]) && is_array($config[$gatewayName]))) {
-            return $config;
-        }
-
-        // Extract gateway-specific keys and restructure
-        $gatewayConfig = [];
-        $gatewayPrefix = strtolower($gatewayName) . '_';
-        
-        foreach ($config as $key => $value) {
-            if (strpos(strtolower($key), $gatewayPrefix) === 0) {
-                // Remove gateway prefix from key
-                $cleanKey = substr($key, strlen($gatewayPrefix));
-                $gatewayConfig[$cleanKey] = $value;
-            }
-        }
-
-        // Build nested structure
-        $nestedConfig = [
-            'gateway' => $gatewayName,
-            $gatewayName => $gatewayConfig
-        ];
-
-        return $nestedConfig;
-    }
 }
-

@@ -202,11 +202,6 @@
                             <div class="ec-choice-list">
                                 @forelse(($paymentMethods ?? []) as $method)
                                     @php
-                                        $gateway = match ($method->account_type) {
-                                            'Stripe' => 'stripe',
-                                            'Paypal' => 'paypal',
-                                            default => strtolower((string) $method->account_type),
-                                        };
                                         $isSelected = (string) old('payment_method_id') === (string) $method->id
                                             || (! old('payment_method_id') && $loop->first);
                                     @endphp
@@ -214,7 +209,6 @@
                                         <input type="radio"
                                                name="payment_method_radio"
                                                value="{{ $method->id }}"
-                                               data-gateway="{{ $gateway }}"
                                                class="ec-choice__input"
                                                {{ $isSelected ? 'checked' : '' }}>
                                         <span class="ec-choice__control ec-choice__control--radio" aria-hidden="true"></span>

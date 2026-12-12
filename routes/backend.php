@@ -5,7 +5,6 @@ use App\Http\Controllers\Backend\DamageController;
 use App\Http\Controllers\Backend\MasterController;
 use App\Http\Controllers\Backend\SearchController;
 use App\Http\Controllers\Backend\ProfileController;
-use App\Http\Controllers\PaymentGatewayController;
 use Modules\Report\Http\Controllers\DashboardController;
 use Modules\Configuration\Http\Controllers\SettingController;
 use Modules\Configuration\Http\Controllers\TaxSettingMigrationController;
@@ -147,17 +146,6 @@ Route::middleware(['auth'])->group(function () {
         })->name('generate-key');
     });
 
-    // Payment Gateway Routes
-    Route::prefix('payment-gateway')->name('payment.gateway.')->group(function () {
-        Route::controller(PaymentGatewayController::class)->group(function () {
-            Route::post('initialize', 'initializePayment')->name('initialize');
-            Route::post('{gateway}/verify', 'verifyPayment')->name('verify');
-            Route::get('{gateway}/status', 'getPaymentStatus')->name('status');
-            Route::post('{gateway}/refund', 'processRefund')->name('refund');
-            Route::get('available', 'getAvailableGateways')->name('available');
-            Route::get('{gateway}/config', 'getGatewayConfig')->name('config');
-        });
-    });
 
 });
 

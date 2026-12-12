@@ -120,10 +120,6 @@ Route::prefix($storefrontPrefix)
             Route::post('/cart/clear', 'clearCart')->name('cart.clear');
             Route::get('/checkout', 'checkout')->name('checkout');
             Route::post('/checkout', 'placeOrder')->name('checkout.place');
-            Route::get('/payment/paypal/return/{sale}', 'paypalReturn')->name('payment.paypal.return');
-            Route::get('/payment/paypal/cancel/{sale}', 'paypalCancel')->name('payment.paypal.cancel');
-            Route::get('/payment/stripe/return/{sale}', 'stripeReturn')->name('payment.stripe.return');
-            Route::get('/payment/stripe/cancel/{sale}', 'stripeCancel')->name('payment.stripe.cancel');
             Route::get('/order-success', 'orderSuccess')->name('order-success');
             Route::get('/wishlist', 'wishlist')->name('wishlist');
             Route::post('/wishlist/toggle', 'toggleWishlist')->name('wishlist.toggle');

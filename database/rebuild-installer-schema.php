@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 $root = dirname(__DIR__);
 $tables = $models = $files = [];
 chdir($root);
-exec('rg --files -g "*.php" app Modules database laravel-payments', $paths, $status);
+exec('rg --files -g "*.php" app Modules database', $paths, $status);
 if ($status !== 0) {
     throw new RuntimeException('Could not inventory PHP source files with ripgrep.');
 }

@@ -26,7 +26,6 @@ use Modules\Stock\Models\Brand;
 use Modules\Stock\Models\Item;
 use Modules\Stock\Models\ItemCategory;
 use Modules\Stock\Models\ItemSubCategory;
-use App\Facades\PaymentGateway;
 use Illuminate\Support\Str;
 
 class EcommerceController extends Controller
@@ -1485,9 +1484,7 @@ class EcommerceController extends Controller
             ? round((float) $cart['subtotal'] + (float) $cart['tax'], 2)
             : round((float) $cart['subtotal'] + (float) $cart['tax'] + $shipping, 2);
 
-        $isGateway = $this->orders->isGatewayMethod($paymentMethod);
-
-        // Immediate paid for Cash/Card; COD stays due; Stripe/PayPal paid after callback.
+        // Immediate paid for Cash/Card/Bank; COD stays due.
         $accountType = strtolower((string) $paymentMethod->account_type);
         $markPaid = in_array($accountType, ['cash', 'card', 'bank_account'], true);
 
@@ -1510,205 +1507,12 @@ class EcommerceController extends Controller
             'mark_paid' => $markPaid,
         ]);
 
-        if ($isGateway) {
-            try {
-                $gatewayPayload = $this->orders->startGatewayPayment($sale, $paymentMethod, $data);
-            } catch (\Throwable $e) {
-                return back()->withInput()->withErrors([
-                    'payment_method_id' => $e->getMessage() ?: __('Unable to start payment gateway.'),
-                ]);
-            }
-
-            Session::put('ecommerce_pending_sale_id', $sale->id);
-            Session::put('ecommerce_pending_payment_method_id', $paymentMethod->id);
-
-            // PayPal usually returns redirect_url
-            if (! empty($gatewayPayload['redirect_url']) && empty($gatewayPayload['client_secret'])) {
-                // Keep cart until payment is confirmed on return URL.
-                return redirect()->away($gatewayPayload['redirect_url']);
-            }
-
-            // Stripe Payment Element / client secret flow
-            if (! empty($gatewayPayload['client_secret'])) {
-                // Keep cart until payment is confirmed on return URL.
-                return view('ecommerce::pages.payment-stripe', [
-                    'sale' => $sale,
-                    'paymentMethod' => $paymentMethod,
-                    'clientSecret' => $gatewayPayload['client_secret'],
-                    'publishableKey' => $gatewayPayload['publishable_key'],
-                    'returnUrl' => route('ecommerce.payment.stripe.return', [
-                        'sale' => $sale->id,
-                        'payment_method_id' => $paymentMethod->id,
-                    ]),
-                ]);
-            }
-
-            return back()->withInput()->withErrors([
-                'payment_method_id' => __('Payment gateway did not return a valid checkout URL.'),
-            ]);
-        }
-
         $order = $this->saleToOrderPayload($sale, $data, $outlet, $cart['items'], $paymentMethod);
         Session::put('ecommerce_last_order', $order);
         $this->cart->clear();
 
         return redirect()->route('ecommerce.order-success')
             ->with('success', __('Order placed successfully.'));
-    }
-
-    public function paypalReturn(Request $request, int $sale)
-    {
-        try {
-            $saleModel = $this->findPendingOnlineSale($sale);
-            $paymentMethod = $this->resolvePendingPaymentMethod($request, $saleModel, 'Paypal');
-
-            if ($request->query('token')) {
-                $response = PaymentGateway::retrievePayment(
-                    'paypal',
-                    (string) $request->query('token'),
-                    (int) $paymentMethod->id
-                );
-            } else {
-                throw new \RuntimeException(__('Missing PayPal token.'));
-            }
-
-            if (! $response->isSuccess() && ! in_array((string) $response->getStatus(), ['completed', 'succeeded', 'success'], true)) {
-                throw new \RuntimeException($response->getMessage() ?: __('PayPal payment was not completed.'));
-            }
-
-            $this->orders->markSalePaid($saleModel, $paymentMethod, [
-                'gateway' => 'paypal',
-                'transaction_id' => $response->getTransactionId(),
-                'raw' => $response->getData(),
-            ]);
-
-            return $this->finishGatewayCheckout($saleModel->fresh(['saleDetails', 'customer']), $paymentMethod);
-        } catch (\Throwable $e) {
-            return redirect()->route('ecommerce.checkout')
-                ->with('error', $e->getMessage() ?: __('PayPal payment verification failed.'));
-        }
-    }
-
-    public function paypalCancel(int $sale)
-    {
-        return redirect()->route('ecommerce.checkout')
-            ->with('error', __('PayPal payment was cancelled.'));
-    }
-
-    public function stripeReturn(Request $request, int $sale)
-    {
-        try {
-            $saleModel = $this->findPendingOnlineSale($sale);
-            $paymentMethod = $this->resolvePendingPaymentMethod($request, $saleModel, 'Stripe');
-
-            $paymentIntentId = $request->query('payment_intent')
-                ?: $request->input('payment_intent')
-                ?: $request->query('payment_intent_id');
-
-            $redirectStatus = strtolower((string) ($request->query('redirect_status') ?? ''));
-
-            if (! $paymentIntentId) {
-                throw new \RuntimeException(__('Missing Stripe payment intent.'));
-            }
-
-            if ($redirectStatus !== '' && ! in_array($redirectStatus, ['succeeded', 'processing'], true)) {
-                throw new \RuntimeException(__('Stripe payment was not completed.'));
-            }
-
-            $response = PaymentGateway::retrievePayment(
-                'stripe',
-                (string) $paymentIntentId,
-                (int) $paymentMethod->id
-            );
-
-            $status = strtolower((string) ($response->getStatus() ?? ''));
-            $paid = $response->isSuccess()
-                || in_array($status, ['completed', 'succeeded', 'success', 'processing'], true)
-                || in_array($redirectStatus, ['succeeded', 'processing'], true);
-
-            if (! $paid) {
-                throw new \RuntimeException($response->getMessage() ?: __('Stripe payment was not completed.'));
-            }
-
-            $this->orders->markSalePaid($saleModel, $paymentMethod, [
-                'gateway' => 'stripe',
-                'transaction_id' => $response->getTransactionId() ?: $paymentIntentId,
-                'raw' => $response->getData(),
-            ]);
-
-            return $this->finishGatewayCheckout($saleModel->fresh(['saleDetails', 'customer']), $paymentMethod);
-        } catch (\Throwable $e) {
-            return redirect()->route('ecommerce.checkout')
-                ->with('error', $e->getMessage() ?: __('Stripe payment verification failed.'));
-        }
-    }
-
-    public function stripeCancel(int $sale)
-    {
-        return redirect()->route('ecommerce.checkout')
-            ->with('error', __('Stripe payment was cancelled.'));
-    }
-
-    protected function findPendingOnlineSale(int $saleId): Sale
-    {
-        return Sale::query()
-            ->with(['saleDetails', 'customer'])
-            ->where('id', $saleId)
-            ->where('online_yes_no', 'Yes')
-            ->firstOrFail();
-    }
-
-    protected function resolvePendingPaymentMethod(Request $request, Sale $sale, string $accountType): PaymentMethod
-    {
-        $paymentMethodId = (int) (
-            $request->query('payment_method_id')
-            ?: Session::get('ecommerce_pending_payment_method_id')
-            ?: 0
-        );
-
-        if ($paymentMethodId > 0) {
-            $method = PaymentMethod::query()->find($paymentMethodId);
-            if ($method) {
-                return $method;
-            }
-        }
-
-        $method = PaymentMethod::query()
-            ->where('company_id', $sale->company_id)
-            ->where('account_type', $accountType)
-            ->where('del_status', 'Live')
-            ->orderByDesc('id')
-            ->first();
-
-        if (! $method) {
-            throw new \RuntimeException(__('Payment method not found for this order.'));
-        }
-
-        return $method;
-    }
-
-    protected function finishGatewayCheckout(Sale $sale, PaymentMethod $paymentMethod)
-    {
-        $items = $sale->saleDetails->map(fn ($d) => [
-            'id' => $d->item_id,
-            'name' => $d->menu_note ?: ('Item #' . $d->item_id),
-            'price' => (float) $d->menu_unit_price,
-            'qty' => (float) $d->qty,
-        ])->all();
-
-        $order = $this->saleToOrderPayload($sale, [
-            'first_name' => $sale->customer?->name ?: __('Customer'),
-            'email' => $sale->customer?->email ?: '',
-            'phone' => $sale->customer?->phone ?: '',
-            'payment' => $paymentMethod->name,
-        ], null, $items, $paymentMethod);
-
-        Session::put('ecommerce_last_order', $order);
-        Session::forget(['ecommerce_pending_sale_id', 'ecommerce_pending_payment_method_id']);
-        $this->cart->clear();
-
-        return redirect()->route('ecommerce.order-success')
-            ->with('success', __('Payment successful. Order placed.'));
     }
 
     protected function saleToOrderPayload(Sale $sale, array $data, $outlet, array $items, ?PaymentMethod $paymentMethod = null): array

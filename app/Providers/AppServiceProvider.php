@@ -62,13 +62,6 @@ class AppServiceProvider extends ServiceProvider
             }
             $view->with('lpIsBd', $lpIsBd);
         });
-        // Configure Razorpay SSL for development environments
-        if (file_exists(app_path('Helpers/RazorpaySslHelper.php'))) {
-            require_once app_path('Helpers/RazorpaySslHelper.php');
-            if (function_exists('configureRazorpaySsl')) {
-                configureRazorpaySsl();
-            }
-        }
         
         // Gate::before(function ($user, $ability) {
         //     if ($user->hasRole('Super-Admin')) {
