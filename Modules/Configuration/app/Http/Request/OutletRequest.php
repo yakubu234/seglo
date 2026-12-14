@@ -3,19 +3,10 @@
 namespace Modules\Configuration\Http\Request;
 
 use App\Http\Requests\BaseRequest;
-use App\Rules\GstinRuleForState;
 use Illuminate\Validation\Rule;
 
 class OutletRequest extends BaseRequest
 {
-    /**
-     * Whether GST is enabled (State, GSTIN required when true).
-     */
-    protected function isGstEnabled(): bool
-    {
-        return session('company.tax_is_gst') === 'Yes';
-    }
-
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -44,8 +35,6 @@ class OutletRequest extends BaseRequest
         }
 
         $companyId = session('company.company_id');
-        $gstRequired = $this->isGstEnabled();
-        $stateId = $this->input('state_id') ? (int) $this->input('state_id') : null;
 
         $rules = [
             'outlet_name' => [
@@ -64,8 +53,7 @@ class OutletRequest extends BaseRequest
             'phone' => 'required|string|max:30',
             'email' => 'nullable|string|max:55|email',
             'active_status' => 'required|in:Active,Inactive',
-            'state_id' => [$gstRequired ? 'required' : 'nullable', 'integer', 'exists:states,id'],
-            'gstin' => [$gstRequired ? 'required' : 'nullable', 'string', 'size:15', new GstinRuleForState($stateId)],
+            'state_id' => ['nullable', 'integer', 'exists:states,id'],
         ];
 
         return $rules;
@@ -85,7 +73,6 @@ class OutletRequest extends BaseRequest
         $email = __('Email');
         $status = __('Status');
         $state = __('State');
-        $gstin = __('GSTIN');
 
         return [
             'outlet_name.required' => __('The') . ' ' . $outletName . ' ' . __('is required.'),
@@ -102,10 +89,7 @@ class OutletRequest extends BaseRequest
             'email.max' => __('The') . ' ' . $email . ' ' . __('may not be greater than') . ' 55 ' . __('characters.'),
             'active_status.required' => __('The') . ' ' . $status . ' ' . __('is required.'),
             'active_status.in' => __('The') . ' ' . $status . ' ' . __('must be either') . ' ' . __('Active') . ' ' . __('or') . ' ' . __('Inactive') . '.',
-            'state_id.required' => __('The') . ' ' . $state . ' ' . __('is required.'),
             'state_id.exists' => __('The selected') . ' ' . $state . ' ' . __('is invalid.'),
-            'gstin.required' => __('The') . ' ' . $gstin . ' ' . __('is required.'),
-            'gstin.size' => __('The') . ' ' . $gstin . ' ' . __('must be exactly 15 characters.'),
         ];
     }
 
@@ -124,7 +108,6 @@ class OutletRequest extends BaseRequest
             'email' => __('Email'),
             'active_status' => __('Status'),
             'state_id' => __('State'),
-            'gstin' => __('GSTIN'),
         ];
     }
 }

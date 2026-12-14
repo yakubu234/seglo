@@ -50,9 +50,6 @@ class ReceiptPrintService
         if (!empty($data->customer_address ?? '')) {
             $printer->text('Address: ' . ($data->customer_address ?? '') . "\n");
         }
-        if (!empty($data->gst_number ?? '')) {
-            $printer->text('GST Number: ' . ($data->gst_number ?? '') . "\n");
-        }
 
         $printer->text($data->items ?? '');
         $printer->text(drawLine($charsPerLine));

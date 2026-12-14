@@ -34,7 +34,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <label class="ec-label">{{ __('Phone Number') }}</label>
-                        <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+880..." class="ec-input @error('phone') border-rose-400 @enderror">
+                        <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+234..." class="ec-input @error('phone') border-rose-400 @enderror">
                     </div>
                     <div>
                         <label class="ec-label">{{ __('Password') }}</label>

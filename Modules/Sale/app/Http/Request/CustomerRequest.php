@@ -3,7 +3,6 @@
 namespace Modules\Sale\Http\Request;
 
 use App\Http\Requests\BaseRequest;
-use App\Rules\GstinRuleForState;
 use Illuminate\Validation\Rule;
 
 class CustomerRequest extends BaseRequest
@@ -86,12 +85,6 @@ class CustomerRequest extends BaseRequest
 
         // Add GST validation rules if GST is enabled
         if (function_exists('isEnableGST') && isEnableGST() && session('company.collect_tax') == 'Yes') {
-            $stateId = $this->input('state_id') ? (int) $this->input('state_id') : null;
-            // GSTIN required only for B2B; optional for B2C but validated if provided (based on selected state)
-            $gstRules = $this->input('business_type') === 'B2B'
-                ? ['required', 'string', 'size:15', new GstinRuleForState($stateId)]
-                : ['nullable', 'string', 'size:15', new GstinRuleForState($stateId)];
-            $rules['gst_number'] = $gstRules;
             $rules['same_or_diff_state'] = ['required', 'string', 'max:5'];
             $rules['state_id'] = ['required', 'exists:states,id'];
         }
@@ -117,7 +110,6 @@ class CustomerRequest extends BaseRequest
         $dateOfAnniversary = __('Date_of_Anniversary') ?: 'Date of Anniversary';
         $openingBalance = __('Opening_Balance') ?: 'Opening Balance';
         $openingBalanceType = __('Opening_Balance_Type') ?: 'Opening Balance Type';
-        $gstin = __('GSTIN') ?: 'GSTIN';
         $sameOrDiffState = __('Same_or_Different_State') ?: 'Same or Different State';
         $state = __('State') ?: 'State';
         $businessType = __('Business_Type') ?: 'Business Type';
@@ -142,8 +134,6 @@ class CustomerRequest extends BaseRequest
             'opening_balance_type.in' => __('The') . ' ' . $openingBalanceType . ' ' . __('must be either') . ' ' . __('Debit') . ' ' . __('or') . ' ' . __('Credit') . '.',
             'business_type.required' => $businessType . ' ' . __('is required.'),
             'business_type.in' => __('The') . ' ' . $businessType . ' ' . __('must be either') . ' B2B ' . __('or') . ' B2C.',
-            'gst_number.required' => $gstin . ' ' . __('is required.'),
-            'gst_number.size' => __('The') . ' ' . $gstin . ' ' . __('must be exactly 15 characters.'),
             'same_or_diff_state.required' => $sameOrDiffState . ' ' . __('is required.'),
             'same_or_diff_state.max' => __('The') . ' ' . $sameOrDiffState . ' ' . __('may not be greater than') . ' 5 ' . __('characters.'),
             'state_id.required' => $state . ' ' . __('is required.'),
@@ -171,7 +161,6 @@ class CustomerRequest extends BaseRequest
             'opening_balance' => __('Opening_Balance') ?: 'Opening Balance',
             'opening_balance_type' => __('Opening_Balance_Type') ?: 'Opening Balance Type',
             'business_type' => __('Business_Type') ?: 'Business Type',
-            'gst_number' => __('GSTIN') ?: 'GSTIN',
             'same_or_diff_state' => __('Same_or_Different_State') ?: 'Same or Different State',
             'state_id' => __('State') ?: 'State',
         ];

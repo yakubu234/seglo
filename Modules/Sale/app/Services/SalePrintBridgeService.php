@@ -91,9 +91,6 @@ class SalePrintBridgeService
                         . ($sale->outlet->state->state_name ?? '')
                         . ' (' . ($sale->outlet->state->state_code ?? '') . ')';
                 }
-                if (!empty($sale->outlet->gstin)) {
-                    $headerLines[] = __('Outlet GSTIN') . ': ' . $sale->outlet->gstin;
-                }
             }
         }
 
@@ -118,9 +115,6 @@ class SalePrintBridgeService
                 $headerLines[] = __('Address') . ': ' . $sale->customer->address;
             }
             if ($this->shouldShowGst($invConfig)) {
-                if (!empty($sale->customer->gst_number)) {
-                    $headerLines[] = __('GSTIN') . ': ' . $sale->customer->gst_number;
-                }
                 if ($sale->customer->state && ($sale->customer->state->state_name || $sale->customer->state->state_code)) {
                     $headerLines[] = __('Customer State') . ': '
                         . ($sale->customer->state->state_name ?? '')

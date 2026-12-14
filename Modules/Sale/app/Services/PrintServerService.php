@@ -68,14 +68,12 @@ class PrintServerService
             'sales_associate' => $this->userName($sale->user_id),
             'customer_name' => '---',
             'customer_address' => '',
-            'gst_number' => '',
         ];
 
         $customer = $sale->customer;
         if ($customer) {
             $data['customer_name'] = $customer->name ?? '---';
             $data['customer_address'] = !empty(trim((string) ($customer->address ?? ''))) ? ($customer->address ?? '') : '';
-            $data['gst_number'] = !empty(trim((string) ($customer->gst_number ?? ''))) ? ($customer->gst_number ?? '') : '';
         }
 
         $items = "\n";

@@ -411,9 +411,6 @@ class CustomerService
             'discount' => isset($data['discount']) && $data['discount'] !== '' ? $data['discount'] : null,
             'date_of_birth' => $data['date_of_birth'] ?? null,
             'date_of_anniversary' => $data['date_of_anniversary'] ?? null,
-            'gst_number' => ! empty($data['gst_number'])
-                ? \App\Helpers\GstinValidator::normalize($data['gst_number'])
-                : null,
             'customer_type' => isset($data['customer_type']) && $data['customer_type'] !== '' ? $data['customer_type'] : null,
             'same_or_diff_state' => $data['same_or_diff_state'] ?? null,
             'state_id' => $data['state_id'] ?? null,

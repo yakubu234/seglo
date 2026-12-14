@@ -89,9 +89,6 @@
                         @if($sale->outlet->state && ($sale->outlet->state->state_name || $sale->outlet->state->state_code))
                             <p>{{ __('Outlet State') }}: {{ $sale->outlet->state->state_name ?? '' }} ({{ $sale->outlet->state->state_code ?? '' }})</p>
                         @endif
-                        @if($sale->outlet->gstin)
-                            <p>{{ __('Outlet GSTIN') }}: {{ $sale->outlet->gstin }}</p>
-                        @endif
                     @endif
                 @endif
             </td>
@@ -118,9 +115,6 @@
                         <tr><td>{{ __('Address') }}</td><td>: {{ $sale->customer->address }}</td></tr>
                         @endif
                         @if($isGst && $collectTax)
-                            @if($sale->customer->gst_number)
-                            <tr><td>{{ __('GSTIN') }}</td><td>: {{ $sale->customer->gst_number }}</td></tr>
-                            @endif
                             @if($sale->customer->state && ($sale->customer->state->state_name || $sale->customer->state->state_code))
                             <tr><td>{{ __('Customer State') }}</td><td>: {{ $sale->customer->state->state_name ?? '' }} ({{ $sale->customer->state->state_code ?? '' }})</td></tr>
                             @endif

@@ -33,9 +33,6 @@
                         @if($purchase->outlet->state && ($purchase->outlet->state->state_name || $purchase->outlet->state->state_code))
                             <p>{{ __('Outlet State') }}: {{ $purchase->outlet->state->state_name ?? '' }} ({{ $purchase->outlet->state->state_code ?? '' }})</p>
                         @endif
-                        @if($purchase->outlet->gstin)
-                            <p>{{ __('Outlet GSTIN') }}: {{ $purchase->outlet->gstin }}</p>
-                        @endif
                     @endif
                 @endif
             </td>

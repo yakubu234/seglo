@@ -96,12 +96,6 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-12 col-md-6 col-lg-4 mb-4 validate_wrapper">
-                            <label class="form-label" for="pos_customer_gst_number">{{ __('GSTIN') }}<span class="pos-gstin-required text-danger" style="display:none">*</span></label>
-                            <input type="text" class="form-control" 
-                                placeholder="{{ __('GSTIN') }}" name="gst_number" id="pos_customer_gst_number" 
-                                value="" />
-                        </div>
                         @endif
 
                         <div class="col-12 col-md-6 col-lg-4 mb-4 validate_wrapper">

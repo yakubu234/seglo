@@ -47,9 +47,6 @@
                         @if($quotation->outlet->state && ($quotation->outlet->state->state_name || $quotation->outlet->state->state_code))
                             <p>{{ __('Outlet State') }}: {{ $quotation->outlet->state->state_name ?? '' }} ({{ $quotation->outlet->state->state_code ?? '' }})</p>
                         @endif
-                        @if($quotation->outlet->gstin)
-                            <p>{{ __('Outlet GSTIN') }}: {{ $quotation->outlet->gstin }}</p>
-                        @endif
                     @endif
                 @endif
             </td>
@@ -84,9 +81,6 @@
                         <tr><td>{{ __('Address') }}</td><td>: {{ $quotation->customer->address }}</td></tr>
                         @endif
                         @if(isEnableGST() && session('company.collect_tax') == 'Yes')
-                            @if($quotation->customer->gst_number)
-                            <tr><td>{{ __('GSTIN') }}</td><td>: {{ $quotation->customer->gst_number }}</td></tr>
-                            @endif
                             @if($quotation->customer->state && ($quotation->customer->state->state_name || $quotation->customer->state->state_code))
                             <tr><td>{{ __('Customer State') }}</td><td>: {{ $quotation->customer->state->state_name ?? '' }} ({{ $quotation->customer->state->state_code ?? '' }})</td></tr>
                             @endif

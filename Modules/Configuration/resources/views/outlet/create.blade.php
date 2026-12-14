@@ -88,17 +88,16 @@
                                     @enderror
                                 </div>
                             </div>
-                            @if(isEnableGST())
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="mb-5">
-                                    <label class="form-label" for="state_id">{{ __('State') }} {!! requiredField() !!}</label>
+                                    <label class="form-label" for="state_id">{{ __('State') }}</label>
                                     <select id="state_id" class="select2 form-select @error('state_id') is-invalid @enderror"
                                         name="state_id" data-placeholder="{{ __('Select State') }}">
                                         <option value="">{{ __('Select State') }}</option>
                                         @foreach($states ?? [] as $state)
                                             <option value="{{ $state->id }}" data-state-code="{{ $state->state_code }}"
                                                 {{ old('state_id', isset($outlet) ? $outlet->state_id : '') == $state->id ? 'selected' : '' }}>
-                                                {{ $state->state_name }} ({{ $state->state_code }})
+                                                {{ $state->state_name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -107,17 +106,6 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="mb-5">
-                                    <label class="form-label" for="gstin">{{ __('GSTIN') }} {!! requiredField() !!}</label>
-                                    <input type="text" class="form-control @error('gstin') is-invalid @enderror"
-                                        placeholder="27AABCU9603R1ZM" name="gstin" id="gstin" maxlength="15"
-                                        value="{{ old('gstin', isset($outlet) ? $outlet->gstin : '') }}" />
-                                    <div class="form-text" id="gstin-hint">{{ __('15 character Indian GSTIN') }}</div>
-                                    <div class="invalid-feedback" id="gstin-state-error">@error('gstin'){{ $message }}@enderror</div>
-                                </div>
-                            </div>
-                            @endif
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="mb-5">
                                     <label class="form-label" for="status">{{ __('Status') }} {!! requiredField() !!}</label>
@@ -162,64 +150,5 @@
 @endsection
 
 @push('page-js')
-@if(isEnableGST())
-<script>
-(function() {
-    const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[A-Z0-9]{1}Z[A-Z0-9]{1}$/;
-
-    function validateGstinForState() {
-        const gstinEl = document.getElementById('gstin');
-        const stateEl = document.getElementById('state_id');
-        const hintEl = document.getElementById('gstin-hint');
-        const errorEl = document.getElementById('gstin-state-error');
-
-        if (!gstinEl || !stateEl) return;
-
-        const gstin = gstinEl.value.trim().toUpperCase().replace(/[\s-]/g, '');
-        const selectedOption = stateEl.options[stateEl.selectedIndex];
-        const stateCode = selectedOption?.dataset?.stateCode || '';
-
-        gstinEl.classList.remove('is-invalid');
-        if (errorEl) errorEl.textContent = '';
-
-        if (!gstin) return;
-
-        if (gstin.length !== 15) {
-            gstinEl.classList.add('is-invalid');
-            if (errorEl) errorEl.textContent = '{{ __("GSTIN must be exactly 15 characters.") }}';
-            return;
-        }
-
-        if (!GSTIN_REGEX.test(gstin)) {
-            gstinEl.classList.add('is-invalid');
-            if (errorEl) errorEl.textContent = '{{ __("Invalid GSTIN format.") }}';
-            return;
-        }
-
-        if (stateCode && gstin.substring(0, 2) !== stateCode) {
-            gstinEl.classList.add('is-invalid');
-            if (errorEl) errorEl.textContent = '{{ __("GSTIN state code must match the selected state.") }}';
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        const gstinEl = document.getElementById('gstin');
-        const stateEl = document.getElementById('state_id');
-
-        if (gstinEl) {
-            gstinEl.addEventListener('input', function() {
-                this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-                validateGstinForState();
-            });
-            gstinEl.addEventListener('blur', validateGstinForState);
-        }
-
-        if (stateEl) {
-            stateEl.addEventListener('change', validateGstinForState);
-        }
-    });
-})();
-</script>
-@endif
 @endpush
 

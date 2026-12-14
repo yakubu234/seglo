@@ -49,7 +49,7 @@ class OutletService
         $lastOutlet = $this->outletRepository->getLastOutletForCompany();
         $nextId = $lastOutlet ? $lastOutlet->id + 1 : 1;
         $data['outlet_code'] = str_pad($nextId, 6, '0', STR_PAD_LEFT);
-        $data['states'] = State::orderBy('state_code')->get();
+        $data['states'] = State::orderBy('state_name')->get();
         return $data;
     }
 
@@ -66,7 +66,7 @@ class OutletService
         return [
             'outlet' => $outlet,
             'outlet_code' => $outlet->outlet_code,
-            'states' => State::orderBy('state_code')->get(),
+            'states' => State::orderBy('state_name')->get(),
         ];
     }
 
@@ -106,17 +106,11 @@ class OutletService
     }
 
     /**
-     * When GST is disabled, ensure state_id, gstin are null.
-     * When GST is enabled, normalize GSTIN (uppercase, no spaces) for storage.
+     * State is optional; GSTIN is not used (the outlets table has no gstin column).
      */
     protected function normalizeGstFields(array $data): array
     {
-        if (session('company.tax_is_gst') !== 'Yes') {
-            $data['state_id'] = null;
-            $data['gstin'] = null;
-        } elseif (! empty($data['gstin'])) {
-            $data['gstin'] = \App\Helpers\GstinValidator::normalize($data['gstin']);
-        }
+        unset($data['gstin']);
         return $data;
     }
 
