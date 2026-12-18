@@ -113,19 +113,19 @@
                                 @enderror
                             </div>
                         </div>
+                        {{-- Payroll field disabled.
                         <div class="col-12 col-md-6 col-lg-4">
-                            {{-- Payroll field disabled.
                             <div class="mb-5">
                                 <label class="form-label" for="salary">{{ __('Salary') }}</label>
-                                <input type="text" class="form-control number-input @error('salary') is-invalid @enderror" 
-                                    placeholder="{{ __('Salary') }}" name="salary" id="salary" 
+                                <input type="text" class="form-control number-input @error('salary') is-invalid @enderror"
+                                    placeholder="{{ __('Salary') }}" name="salary" id="salary"
                                     value="{{ old('salary', isset($user) ? $user->salary : '') }}" />
                                 @error('salary')
                                     <div class="invalid-feedback">{{ $message }}</div>
-                            --}}
                                 @enderror
                             </div>
                         </div>
+                        --}}
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="mb-5">
                                 <div class="d-flex justify-content-between">
