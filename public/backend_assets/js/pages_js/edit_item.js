@@ -1321,7 +1321,7 @@ $(async function () {
                             
                             <!-- Purchase Price -->
                             <div class="mb-3">
-                                <label class="form-label">Purchase Price</label>
+                                <label class="form-label">Purchase Price <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control number-input variation-purchase-price" 
                                     name="variations[${index}][purchase_price]" 
                                     value="${variation.purchase_price}">
@@ -1749,7 +1749,7 @@ $(async function () {
                 });
             }
             
-            if (hasOpeningStock) {
+            { // Purchase Price is always required (Seglo POS)
                 let purchasePrice = $('#purchase_price').val();
                 let cleanedPurchasePrice = purchasePrice ? purchasePrice.toString().trim().replace(/[^0-9.]/g, '') : '';
                 let parsedPurchasePrice = cleanedPurchasePrice ? parseFloat(cleanedPurchasePrice) : NaN;
@@ -1758,7 +1758,7 @@ $(async function () {
                     $('#purchase_price').addClass('is-invalid');
                     let purchasePriceWrapper = $('#purchase_price').closest('.validate_wrapper');
                     if (purchasePriceWrapper.find('.invalid-feedback').length === 0) {
-                        purchasePriceWrapper.append('<div class="invalid-feedback">Purchase Price is required when opening stock is set</div>');
+                        purchasePriceWrapper.append('<div class="invalid-feedback">' + (language_key['Purchase Price is required'] || 'Purchase Price is required') + '</div>');
                     }
                     hasError = true;
                 } else {
@@ -1802,6 +1802,24 @@ $(async function () {
             }
         }
         
+        // Validate Supplier (required; field is hidden for Service_Product and Combo_Product)
+        if (itemType !== 'Service_Product' && itemType !== 'Combo_Product') {
+            let supplierId = $('#supplier_id').val();
+            let supplierWrapper = $('#supplier_id').closest('.validate_wrapper');
+            if (!supplierId) {
+                $('#supplier_id').addClass('is-invalid');
+                $('#supplier_id').next('.select2-container').addClass('is-invalid');
+                if (supplierWrapper.find('.invalid-feedback').length === 0) {
+                    supplierWrapper.append('<div class="invalid-feedback d-block">' + (language_key['Supplier is required'] || 'Supplier is required') + '</div>');
+                }
+                hasError = true;
+            } else {
+                $('#supplier_id').removeClass('is-invalid');
+                $('#supplier_id').next('.select2-container').removeClass('is-invalid');
+                supplierWrapper.find('.invalid-feedback').remove();
+            }
+        }
+
         // Validate Unit Type (not required for Service_Product and Combo_Product)
         if (itemType !== 'Service_Product' && itemType !== 'Combo_Product') {
             let unitType = $('#unit_type').val();
@@ -1917,11 +1935,11 @@ $(async function () {
                         });
                     }
                     
-                    // If opening stock exists, purchase_price is required
-                    if (hasOpeningStock) {
+                    // Purchase Price is always required (Seglo POS)
+                    {
                         if (!variationPurchasePrice || variationPurchasePrice.trim() === '' || isNaN(variationPurchasePrice) || parseFloat(variationPurchasePrice) < 0) {
                             $(this).find('.variation-purchase-price').addClass('is-invalid');
-                            $(this).find('.variation-purchase-price').closest('.mb-3').append('<div class="invalid-feedback">Purchase Price is required when opening stock is set</div>');
+                            $(this).find('.variation-purchase-price').closest('.mb-3').append('<div class="invalid-feedback">' + (language_key['Purchase Price is required'] || 'Purchase Price is required') + '</div>');
                             hasError = true;
                         } else {
                             $(this).find('.variation-purchase-price').removeClass('is-invalid');

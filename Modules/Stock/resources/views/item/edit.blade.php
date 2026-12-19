@@ -188,7 +188,7 @@
                                 <div class="d-flex justify-content-between">
                                     <div class="mb-5 w-100 validate_wrapper">
                                         <label class="form-label" for="supplier_id">
-                                            <span>{{ __('Supplier') }}</span>
+                                            <span>{{ __('Supplier') }} {!! requiredField() !!}</span>
                                         </label>
                                         <select id="supplier_id" name="supplier_id" class="select2 form-select" data-placeholder="{{ __('Select Supplier') }}">
                                             <option value="">{{ __('Select Supplier') }}</option>
@@ -352,7 +352,7 @@
                         <div class="row">
                             <div class="col-12 col-md-6 col-lg-4 purchase_price_wrap hide-for-service-product hide-for-combo-product">
                                 <div class="mb-5 validate_wrapper">
-                                    <label class="form-label" for="purchase_price">{{ __('Purchase Price') }}</label>
+                                    <label class="form-label" for="purchase_price">{{ __('Purchase Price') }} {!! requiredField() !!}</label>
                                     <input type="text" class="form-control number-input" placeholder="{{ __('Purchase Price') }}" name="purchase_price" id="purchase_price" value="{{ old('purchase_price', $item->purchase_price) }}" />
                                 </div>
                             </div>

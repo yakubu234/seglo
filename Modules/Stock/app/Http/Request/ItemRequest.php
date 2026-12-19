@@ -151,54 +151,17 @@ class ItemRequest extends BaseRequest
             $validationRules['variations.*.opening_stock'] = 'nullable|array';
             $validationRules['variations.*.opening_stock.*'] = 'nullable|numeric|min:0';
             
-            // Validate purchase_price for variations - required if opening stock exists
-            foreach ($this->variations ?? [] as $index => $variation) {
-                $hasOpeningStock = false;
-                if (isset($variation['opening_stock']) && is_array($variation['opening_stock'])) {
-                    foreach ($variation['opening_stock'] as $outletId => $quantity) {
-                        if ((float)$quantity > 0) {
-                            $hasOpeningStock = true;
-                            break;
-                        }
-                    }
-                }
-                
-                if ($hasOpeningStock) {
-                    $validationRules["variations.{$index}.purchase_price"] = 'required|numeric|min:0';
-                } else {
-                    $validationRules["variations.{$index}.purchase_price"] = 'nullable|numeric|min:0';
-                }
-            }
+            // Purchase price is mandatory for every variation (Seglo POS)
+            $validationRules['variations.*.purchase_price'] = 'required|numeric|min:0';
         } else {
             // For non-service products
             if ($this->type !== 'Service_Product') {
-                // Check if opening stock exists to make purchase_price required
-                $hasOpeningStock = false;
-                
-                // Check for opening stock from modal (outlet_id array)
-                if ($this->has('outlet_id') && is_array($this->outlet_id) && count($this->outlet_id) > 0) {
-                    foreach ($this->outlet_id as $key => $outletId) {
-                        $quantity = isset($this->quantity[$key]) ? (float)$this->quantity[$key] : 0;
-                        $itemDescription = isset($this->item_description[$key]) ? $this->item_description[$key] : null;
-                        
-                        if ($quantity > 0 || !empty($itemDescription)) {
-                            $hasOpeningStock = true;
-                            break;
-                        }
-                    }
-                }
-                
-                // Check for simple opening stock
-                if (!$hasOpeningStock && $this->has('opening_stock') && !empty($this->opening_stock)) {
-                    $hasOpeningStock = true;
-                }
-                
-                if ($hasOpeningStock) {
-                    $validationRules['purchase_price'] = 'required|numeric|min:0';
-                } else {
-                    $validationRules['purchase_price'] = 'nullable|numeric|min:0';
-                }
-                
+                // Purchase price is mandatory (Seglo POS). The field is hidden for Combo_Product,
+                // whose cost comes from its component items.
+                $validationRules['purchase_price'] = $this->type === 'Combo_Product'
+                    ? 'nullable|numeric|min:0'
+                    : 'required|numeric|min:0';
+
                 $validationRules['whole_sale_price'] = 'nullable|numeric|min:0';
             }
         }
@@ -221,7 +184,10 @@ class ItemRequest extends BaseRequest
         $validationRules['generic_name'] = 'nullable|string|max:255';
         $validationRules['rack_id'] = 'nullable|exists:racks,id';
         $validationRules['brand_id'] = 'nullable|exists:brands,id';
-        $validationRules['supplier_id'] = 'nullable|exists:suppliers,id';
+        // Supplier is mandatory (Seglo POS), except for types where the field is hidden.
+        $validationRules['supplier_id'] = in_array($this->type, ['Service_Product', 'Combo_Product'], true)
+            ? 'nullable|exists:suppliers,id'
+            : 'required|exists:suppliers,id';
         $validationRules['alert_quantity'] = 'nullable|numeric|min:0';
         $validationRules['description'] = 'nullable|string';
         $validationRules['warranty'] = 'nullable|numeric|min:0';
@@ -301,6 +267,8 @@ class ItemRequest extends BaseRequest
             'sale_price.numeric' => $salePrice . ' ' . __('must be a number.'),
             'sale_price.min' => $salePrice . ' ' . __('must be at least') . ' 0.',
             'purchase_price.required' => __('The') . ' ' . $purchasePrice . ' ' . __('is required.'),
+            'supplier_id.required' => __('The') . ' ' . __('Supplier') . ' ' . __('is required.'),
+            'supplier_id.exists' => __('The selected') . ' ' . __('Supplier') . ' ' . __('is invalid.'),
             'purchase_price.numeric' => $purchasePrice . ' ' . __('must be a number.'),
             'purchase_price.min' => $purchasePrice . ' ' . __('must be at least') . ' 0.',
             'whole_sale_price.numeric' => $wholeSalePrice . ' ' . __('must be a number.'),
@@ -373,6 +341,7 @@ class ItemRequest extends BaseRequest
             'sale_price' => __('Sale Price') ?: 'Sale Price',
             'purchase_price' => __('Purchase_Price') ?: 'Purchase Price',
             'whole_sale_price' => __('Whole Sale Price') ?: 'Whole Sale Price',
+            'supplier_id' => __('Supplier'),
             'variations.*.variation_name' => __('Variation Name') ?: 'Variation Name',
             'variations.*.item_code' => __('Item Code') ?: 'Item Code',
             'variations.*.sale_price' => __('Sale Price') ?: 'Sale Price',
