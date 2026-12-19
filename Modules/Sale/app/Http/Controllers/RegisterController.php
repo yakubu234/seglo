@@ -27,6 +27,11 @@ class RegisterController extends Controller
                 return redirect()->route('outlet.index')->with('error', 'Please select an outlet first.');
             }
 
+            // Seglo POS: registers open automatically with zero balances on the default counter,
+            // so skip the "Open Register" form entirely.
+            Register::openDefault((int) Auth::id(), (int) $outletId, (int) $companyId);
+            return redirect()->intended(route('pos.index'));
+
             // Get enabled payment methods excluding Loyalty Point
             $paymentMethods = PaymentMethod::where('del_status', 'Live')
                 ->where('company_id', $companyId)

@@ -43,30 +43,12 @@ class EnsureRegisterOpen
         // Register is closed if:
         // 1. No record exists, OR
         // 2. Latest record has register_status = 2 (closed)
-        $registerOpen = Register::isUserRegisterOpen($userId, $outletId, $companyId);
-
-        // If register is already open, allow access (user can continue working)
-        // This handles the case where user logged out without closing register
-        // and logged in again - they should be able to continue with the open register
-        if ($registerOpen) {
-            return $next($request);
+        // Seglo POS: never send the user to the "Open Register" screen. If no register is open,
+        // open one automatically on the outlet's default counter with zero opening balances.
+        if (!Register::isUserRegisterOpen($userId, $outletId, $companyId)) {
+            Register::openDefault($userId, (int) $outletId, (int) $companyId);
         }
 
-        // Register is closed - redirect to register page to open it
-        if ($request->ajax() || $request->wantsJson()) {
-            return response()->json([
-                'success' => false,
-                'register_closed' => true,
-                'message' => 'Register is closed. Please open a register first.',
-                'redirect_url' => route('register.create')
-            ], 403);
-        }
-
-        // Store intended URL for redirect after opening register
-        session()->put('url.intended', $request->fullUrl());
-
-        // Redirect to register page
-        return redirect()->route('register.create')
-            ->with('error', 'Please open a register to continue.');
+        return $next($request);
     }
 }

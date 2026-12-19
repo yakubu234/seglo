@@ -180,27 +180,18 @@ $(document).ready(function() {
             dataType: 'json',
             success: function(response) {
                 if (response.success && response.register_open) {
-                    // Register is open, ask to close
-                    Swal.fire({
-                        title: 'Close Register?',
-                        text: 'Your register is currently open. Do you want to close it before logging out?',
-                        icon: 'question',
-                        showCancelButton: true,
-                        confirmButtonText: 'Yes, Close Register',
-                        cancelButtonText: 'No, Logout Anyway',
-                        customClass: {
-                            confirmButton: 'btn btn-primary me-2 waves-effect waves-light',
-                            cancelButton: 'btn btn-label-secondary waves-effect waves-light'
+                    // Seglo POS: close the auto-opened register silently, then log out.
+                    // A fresh zero-balance register is opened automatically on next login.
+                    $.ajax({
+                        url: base_url + '/register/close',
+                        type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                            'X-Requested-With': 'XMLHttpRequest'
                         },
-                        buttonsStyling: false
-                    }).then(function(result) {
-                        if (result.value) {
-                            // User wants to close register
-                            closeRegisterAndLogout();
-                        } else {
-                            // User wants to logout without closing register
-                            proceedWithLogout();
-                        }
+                        dataType: 'json'
+                    }).always(function() {
+                        proceedWithLogout();
                     });
                 } else {
                     // Register is not open, proceed with logout

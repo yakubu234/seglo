@@ -167,8 +167,58 @@ class Register extends Model
     }
 
     /**
+     * Return the user's open register, opening one automatically if needed (Seglo POS).
+     *
+     * The register is opened on the outlet's default counter (created if the outlet has none)
+     * with a zero opening balance for every enabled payment method, so users never have to
+     * fill in the "Open Register" screen.
+     */
+    public static function openDefault(int $userId, int $outletId, int $companyId): Register
+    {
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($userId, $outletId, $companyId) {
+            $open = static::where('user_id', $userId)
+                ->where('outlet_id', $outletId)
+                ->where('company_id', $companyId)
+                ->where('del_status', 'Live')
+                ->where('register_status', 1)
+                ->lockForUpdate()
+                ->orderBy('id', 'desc')
+                ->first();
+
+            if ($open) {
+                return $open;
+            }
+
+            $counter = \Modules\Configuration\Models\Counter::defaultForOutlet($outletId, $companyId);
+
+            $openingDetails = \Modules\Accounting\Models\PaymentMethod::where('del_status', 'Live')
+                ->where('company_id', $companyId)
+                ->where('status', 'Enable')
+                ->where('account_type', '!=', 'Loyalty Point')
+                ->orderBy('id')
+                ->get(['id', 'name'])
+                ->map(fn ($method) => $method->id . '||' . $method->name . '||0')
+                ->values()
+                ->all();
+
+            return static::create([
+                'opening_balance' => 0,
+                'opening_details' => json_encode($openingDetails),
+                'opening_balance_date_time' => now()->format('Y-m-d H:i:s'),
+                'register_status' => 1,
+                'counter_id' => $counter->id,
+                'user_id' => $userId,
+                'outlet_id' => $outletId,
+                'company_id' => $companyId,
+                'date' => now()->format('Y-m-d'),
+                'del_status' => 'Live',
+            ]);
+        });
+    }
+
+    /**
      * Get the latest register for a user
-     * 
+     *
      * @param int $userId
      * @param int $outletId
      * @param int $companyId
