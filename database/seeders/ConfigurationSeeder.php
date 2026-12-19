@@ -64,8 +64,10 @@ class ConfigurationSeeder extends Seeder
         ]);
 
         $paymentMethods = [
-            // Seglo POS takes Cash only (Bank, Paypal and Stripe removed).
+            // Seglo POS payment accounts (Paypal and Stripe removed).
             ['name' => 'Cash', 'account_type' => 'Cash'],
+            ['name' => 'Bank Transfer', 'account_type' => 'Bank_Account'],
+            ['name' => 'POS Terminal', 'account_type' => 'Card'],
             ['name' => 'Loyalty Point', 'account_type' => 'Loyalty Point']
         ];
 
