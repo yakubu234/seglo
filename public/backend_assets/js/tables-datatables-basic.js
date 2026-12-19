@@ -509,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function (e) {
             post: new_post,
             email: new_email,
             start_date: new_date,
-            salary: '$' + new_salary,
+            salary: '₦' + new_salary,
             status: 5
           })
           .draw();

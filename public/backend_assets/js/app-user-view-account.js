@@ -334,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function (e) {
           targets: 3,
           render: function (data, type, full, meta) {
             const total = full['total'];
-            return '$' + total;
+            return '₦' + total;
           }
         },
         {

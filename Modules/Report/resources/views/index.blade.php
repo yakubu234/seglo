@@ -430,7 +430,7 @@
         <div class="col-md-4 col-lg-3">
             <div class="card h-100">
                 <div class="card-body text-center">
-                    <i class="ti tabler-currency-dollar-off mb-3" style="font-size: 3rem; color: #ff3e1d;"></i>
+                    <i class="ti tabler-currency-naira mb-3" style="font-size: 3rem; color: #ff3e1d;"></i>
                     <h5 class="card-title">{{ __('Expense Report') }}</h5>
                     <a href="{{ route('report.expense-report.view') }}" class="btn btn-primary btn-sm">
                         {{ __('View Report') }}
