@@ -63,7 +63,7 @@
                                         <option value="">{{ __('Select') }} {{ __('Printing Choice') }}</option>
                                         <option value="web_browser" {{ old('invoice_print', isset($printer) ? $printer->invoice_print : '') == 'web_browser' ? 'selected' : '' }}>{{ __('Web Browser') }}</option>
                                         <option value="live_server_print" {{ old('invoice_print', isset($printer) ? $printer->invoice_print : '') == 'live_server_print' ? 'selected' : '' }}>{{ __('Direct Print') }}</option>
-                                        <option value="qz_tray_print" {{ old('invoice_print', isset($printer) ? $printer->invoice_print : '') == 'qz_tray_print' ? 'selected' : '' }}>{{ __('QZ Tray Print') }}</option>
+                                        {{-- <option value="qz_tray_print" {{ old('invoice_print', isset($printer) ? $printer->invoice_print : '') == 'qz_tray_print' ? 'selected' : '' }}>{{ __('QZ Tray Print') }}</option> (Print Manager disabled) --}}
                                     </select>
                                     @error('invoice_print')
                                         <div class="invalid-feedback">{{ $message }}</div>

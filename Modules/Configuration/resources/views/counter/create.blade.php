@@ -147,7 +147,7 @@
                                     <option value="">{{ __('Select') }} {{ __('Printing Choice') }}</option>
                                     <option value="web_browser">{{ __('Web Browser') }}</option>
                                     <option value="live_server_print">{{ __('Direct Print') }}</option>
-                                    <option value="qz_tray_print">{{ __('QZ Tray Print') }}</option>
+                                    {{-- <option value="qz_tray_print">{{ __('QZ Tray Print') }}</option> (Print Manager disabled) --}}
                                 </select>
                             </div>
                         </div>

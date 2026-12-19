@@ -7,6 +7,8 @@ use Modules\PrintManager\Http\Controllers\PrinterSettingController;
 use Modules\PrintManager\Http\Controllers\PrinterTestController;
 use Modules\PrintManager\Http\Controllers\QzTraySecurityController;
 
+// Print Manager disabled for Seglo POS: POS prints via the browser to the system default printer.
+/*
 Route::middleware(['auth', 'verified'])->prefix('print')->name('printmanager.')->group(function () {
     Route::get('/', [PrintManagerController::class, 'index'])
         ->name('index')
@@ -38,3 +40,4 @@ Route::middleware(['auth', 'verified'])->prefix('print')->name('printmanager.')-
     Route::post('qz/sign', [QzTraySecurityController::class, 'sign'])->name('qz.sign');
     Route::get('qz/status', [QzTraySecurityController::class, 'status'])->name('qz.status');
 });
+*/

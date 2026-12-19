@@ -38,16 +38,16 @@ Route::middleware(['auth'])->group(function () {
         Route::put('user/profile/update', 'updateProfileStore')->name('user.update-profile')->middleware('permission:user-edit');
     });
 
-    // Attendance Controller
-    Route::controller(AttendanceController::class)->group(function () {
-        Route::get('attendance', 'index')->name('attendance.index')->middleware('permission:attendance-list');
-        Route::get('attendance/create', 'create')->name('attendance.create')->middleware('permission:attendance-create');
-        Route::post('attendance', 'store')->name('attendance.store')->middleware('permission:attendance-create');
-        Route::get('attendance/{attendance}', 'show')->name('attendance.show')->middleware('permission:attendance-show');
-        Route::get('attendance/{attendance}/edit', 'edit')->name('attendance.edit')->middleware('permission:attendance-edit');
-        Route::put('attendance/{attendance}', 'update')->name('attendance.update')->middleware('permission:attendance-edit');
-        Route::delete('attendance/{attendance}', 'destroy')->name('attendance.destroy')->middleware('permission:attendance-destroy');
-    });
+    // Attendance Controller (disabled for Seglo POS)
+    // Route::controller(AttendanceController::class)->group(function () {
+    //     Route::get('attendance', 'index')->name('attendance.index')->middleware('permission:attendance-list');
+    //     Route::get('attendance/create', 'create')->name('attendance.create')->middleware('permission:attendance-create');
+    //     Route::post('attendance', 'store')->name('attendance.store')->middleware('permission:attendance-create');
+    //     Route::get('attendance/{attendance}', 'show')->name('attendance.show')->middleware('permission:attendance-show');
+    //     Route::get('attendance/{attendance}/edit', 'edit')->name('attendance.edit')->middleware('permission:attendance-edit');
+    //     Route::put('attendance/{attendance}', 'update')->name('attendance.update')->middleware('permission:attendance-edit');
+    //     Route::delete('attendance/{attendance}', 'destroy')->name('attendance.destroy')->middleware('permission:attendance-destroy');
+    // });
 
     // Salary Controller
     // Route::controller(SalaryController::class)->group(function () {

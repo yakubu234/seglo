@@ -82,6 +82,7 @@
                             </div>
                         </div>
 
+{{-- Disabled for Seglo POS: attendance device (ZKTeco) sync.
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="mb-5">
                                 <label class="form-label" for="zk_user_id">{{ __('ZKTeco') }} {{ __('User ID') }}</label>
@@ -95,6 +96,7 @@
                                 <div class="form-text">{{ __('Must match the User ID on the attendance device for sync.') }}</div>
                             </div>
                         </div>
+--}}
                         
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="mb-5">

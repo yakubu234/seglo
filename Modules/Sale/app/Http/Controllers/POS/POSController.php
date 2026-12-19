@@ -103,21 +103,24 @@ class POSController extends Controller
             }
         }
 
-        // Prefer PrintManager QZ settings when the module is available (used by POS direct print).
-        if (class_exists(\Modules\PrintManager\Services\PrinterService::class)) {
-            try {
-                $pmSetting = app(\Modules\PrintManager\Services\PrinterService::class)->resolveSettings(
-                    (int) session('company.company_id'),
-                    session('outlet.outlet_id') ? (int) session('outlet.outlet_id') : null
-                );
-                $printer_settings['print_method'] = $pmSetting->print_method ?? 'browser';
-                $printer_settings['default_printer'] = $pmSetting->default_printer;
-                if (($pmSetting->print_method ?? null) === 'qz_tray') {
-                    $printer_settings['invoice_print'] = 'qz_tray_print';
-                }
-            } catch (\Throwable) {
-                // Keep counter printer settings if PrintManager is unavailable.
-            }
+        // Print Manager disabled for Seglo POS: POS prints via the browser to the system default printer.
+        // if (class_exists(\Modules\PrintManager\Services\PrinterService::class)) {
+        //     try {
+        //         $pmSetting = app(\Modules\PrintManager\Services\PrinterService::class)->resolveSettings(
+        //             (int) session('company.company_id'),
+        //             session('outlet.outlet_id') ? (int) session('outlet.outlet_id') : null
+        //         );
+        //         $printer_settings['print_method'] = $pmSetting->print_method ?? 'browser';
+        //         $printer_settings['default_printer'] = $pmSetting->default_printer;
+        //         if (($pmSetting->print_method ?? null) === 'qz_tray') {
+        //             $printer_settings['invoice_print'] = 'qz_tray_print';
+        //         }
+        //     } catch (\Throwable) {
+        //         // Keep counter printer settings if PrintManager is unavailable.
+        //     }
+        // }
+        if (($printer_settings['invoice_print'] ?? null) === 'qz_tray_print') {
+            $printer_settings['invoice_print'] = 'web_browser';
         }
 
         $editSaleId = request()->query('edit_sale');

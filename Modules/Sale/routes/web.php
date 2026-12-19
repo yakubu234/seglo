@@ -33,9 +33,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('call-print-server', [PrintServerController::class, 'callPrintServer'])
         ->name('call-print-server')
         ->middleware(['outlet_set', 'register_open']);
-    Route::post('pos/print-receipt', [SalePrintController::class, 'printReceipt'])
-        ->name('pos.print-receipt')
-        ->middleware(['outlet_set', 'register_open']);
+    // Print Manager (QZ Tray) receipt bridge — disabled for Seglo POS.
+    // Route::post('pos/print-receipt', [SalePrintController::class, 'printReceipt'])
+    //     ->name('pos.print-receipt')
+    //     ->middleware(['outlet_set', 'register_open']);
     // Print server endpoint: receive content_data and send to printer (same app or CORS-enabled)
     Route::post('print-server/receive', [PrintServerController::class, 'receivePrint'])
         ->name('print-server.receive');

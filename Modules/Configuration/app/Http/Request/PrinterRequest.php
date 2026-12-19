@@ -23,7 +23,7 @@ class PrinterRequest extends BaseRequest
     {
         $rules = [
             'title' => ['required', 'string', 'max:255'],
-            'invoice_print' => ['required', 'string', 'in:web_browser,live_server_print,qz_tray_print'],
+            'invoice_print' => ['required', 'string', 'in:web_browser,live_server_print'], // qz_tray_print removed: Print Manager disabled
         ];
 
         // If invoice_print is live_server_print, add additional required fields

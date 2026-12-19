@@ -65,6 +65,8 @@
     <script src="{{ asset('public/pos_assets/js/pos_utilities.js') }}?v={{ @filemtime(public_path('pos_assets/js/pos_utilities.js')) ?: time() }}"></script>
     <script src="{{ asset('public/backend_assets/js/pages_js/add_sale_return.js') }}?v={{ @filemtime(public_path('backend_assets/js/pages_js/add_sale_return.js')) ?: time() }}"></script>
     <!-- @include('backend.components.pwa_scripts') -->
+    {{-- Print Manager / QZ Tray disabled for Seglo POS: receipts print via the browser to the system default printer.
     @include('printmanager::partials.integration-scripts')
+    --}}
   </body>
 </html>

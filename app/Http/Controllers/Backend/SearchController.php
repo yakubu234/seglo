@@ -613,11 +613,12 @@ class SearchController extends Controller
                 'icon' => 'tabler-book-2',
                 'url' => $this->safeRoute('report.customer-receive-report')
             ],
-            [
-                'name' => __('Attendance') . ' ' . __('Report'),
-                'icon' => 'tabler-book-2',
-                'url' => $this->safeRoute('report.attendance-report')
-            ],
+            // Attendance report disabled for Seglo POS.
+            // [
+            //     'name' => __('Attendance') . ' ' . __('Report'),
+            //     'icon' => 'tabler-book-2',
+            //     'url' => $this->safeRoute('report.attendance-report')
+            // ],
             [
                 'name' => __('Product') . ' ' . __('Profit') . ' ' . __('Report'),
                 'icon' => 'tabler-book-2',
@@ -820,16 +821,17 @@ class SearchController extends Controller
                 'icon' => 'tabler-password-user',
                 'url' => $this->safeRoute('user.update-profile')
             ],
-            [
-                'name' => __('Add') . ' ' . __('Attendance'),
-                'icon' => 'tabler-clock-24',
-                'url' => $this->safeRoute('attendance.create')
-            ],
-            [
-                'name' => __('List') . ' ' . __('Attendance'),
-                'icon' => 'tabler-clock-24',
-                'url' => $this->safeRoute('attendance.index')
-            ],
+            // Attendance disabled for Seglo POS.
+            // [
+            //     'name' => __('Add') . ' ' . __('Attendance'),
+            //     'icon' => 'tabler-clock-24',
+            //     'url' => $this->safeRoute('attendance.create')
+            // ],
+            // [
+            //     'name' => __('List') . ' ' . __('Attendance'),
+            //     'icon' => 'tabler-clock-24',
+            //     'url' => $this->safeRoute('attendance.index')
+            // ],
             [
                 'name' => __('Add') . ' ' . __('Salary'),
                 'icon' => 'tabler-wallet',

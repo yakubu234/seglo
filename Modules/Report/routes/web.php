@@ -87,10 +87,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             // ->name('report.customer-receive-report')
             // ->middleware('permission:report-customer_receive_report');
 
-        // Attendance Report
-        Route::get('reports/attendance-report', 'attendanceReport')
-            ->name('report.attendance-report')
-            ->middleware('permission:report-attendance_report');
+        // Attendance Report (disabled for Seglo POS)
+        // Route::get('reports/attendance-report', 'attendanceReport')
+        //     ->name('report.attendance-report')
+        //     ->middleware('permission:report-attendance_report');
 
         // Product Profit Report
         Route::get('reports/product-profit-report', 'productProfitReport')

@@ -186,7 +186,8 @@ class UserService
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'phone' => $data['phone'],
-                'zk_user_id' => $data['zk_user_id'] ?? null,
+                // ZKTeco field hidden (attendance disabled) — keep any existing value on update.
+                // 'zk_user_id' => $data['zk_user_id'] ?? null,
                 'role' => (int) $data['role'],
                 'outlet_id' => implode(',', $data['outlets']),
                 'salary' => $data['salary'] ?? null,

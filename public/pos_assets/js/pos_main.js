@@ -702,7 +702,10 @@ $(function() {
         const printerSettings = window.posPrinterSettings || {};
         const invoicePrint = printerSettings.invoice_print || 'web_browser';
         const printMethod = printerSettings.print_method || '';
-        const useQzTray = invoicePrint === 'qz_tray_print' || printMethod === 'qz_tray';
+        // Print Manager / QZ Tray disabled for Seglo POS: always print through the browser,
+        // which sends the receipt to the system's default printer.
+        // const useQzTray = invoicePrint === 'qz_tray_print' || printMethod === 'qz_tray';
+        const useQzTray = false;
 
         const notifyPrintError = function(message) {
             console.error(message);

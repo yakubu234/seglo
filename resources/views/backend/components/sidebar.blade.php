@@ -1062,7 +1062,7 @@
     
     
     <!-- Account Attendance -->
-    @if(Auth::user()->can('role-list') || Auth::user()->can('role-create') || Auth::user()->can('user-list') || Auth::user()->can('user-create') || Auth::user()->can('user-edit') || Auth::user()->can('attendance-list') || Auth::user()->can('attendance-create') || Auth::user()->can('salary-list') || Auth::user()->can('salary-create') || Auth::user()->can('employee_advance_payment-list') || Auth::user()->can('employee_advance_payment-create'))
+    @if(Auth::user()->can('role-list') || Auth::user()->can('role-create') || Auth::user()->can('user-list') || Auth::user()->can('user-create') || Auth::user()->can('user-edit') ||Auth::user()->can('salary-list') || Auth::user()->can('salary-create') || Auth::user()->can('employee_advance_payment-list') || Auth::user()->can('employee_advance_payment-create'))
     <li class="menu-header small">
       <span class="menu-header-text">{{ __('Human Resource Management') }}</span>
     </li>
@@ -1121,6 +1121,7 @@
       </ul>
     </li>
     @endif
+{{-- Disabled for Seglo POS: attendance.
     @if(Auth::user()->can('attendance-list') || Auth::user()->can('attendance-create'))
     <li class="menu-item {{ request()->is('attendance*') ? 'active open' : '' }}">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -1145,6 +1146,7 @@
       </ul>
     </li>
     @endif
+--}}
 {{-- Disabled for Seglo POS.
     @if(Auth::user()->can('salary-list') || Auth::user()->can('salary-create'))
     <li class="menu-item {{ request()->is('salary*') ? 'active open' : '' }}">
@@ -1201,10 +1203,10 @@
 
     <!-- Report -->
     @php
-      $reportPerms = ['report-register_report','report-z_report','report-daily_summary_report','report-sale_report','report-due_sale_report','report-final_invoice_due_report','report-service_sale_report','report-combo_service_report','report-stock_report','report-low_stock_report','report-expire_soon_report','report-employee_sale_report','report-customer_receive_report','report-attendance_report','report-product_profit_report','report-supplier_ledger_report','report-supplier_balance_report','report-customer_ledger_report','report-customer_balance_report','report-servicing_report','report-product_sale_report','report-tax_report','report-detailed_sale_report','report-profit_loss_report','report-purchase_report','report-expense_report','report-income_report','report-salary_report','report-purchase_return_report','report-sale_return_report','report-damage_report','report-installment_report','report-installment_due_report','report-item_tracking_report','report-price_history_report','report-cash_flow_report','report-available_loyalty_point_report','report-usage_loyalty_point_report'];
+      $reportPerms = ['report-register_report','report-z_report','report-daily_summary_report','report-sale_report','report-due_sale_report','report-final_invoice_due_report','report-service_sale_report','report-combo_service_report','report-stock_report','report-low_stock_report','report-expire_soon_report','report-employee_sale_report','report-customer_receive_report','report-product_profit_report','report-supplier_ledger_report','report-supplier_balance_report','report-customer_ledger_report','report-customer_balance_report','report-servicing_report','report-product_sale_report','report-tax_report','report-detailed_sale_report','report-profit_loss_report','report-purchase_report','report-expense_report','report-income_report','report-salary_report','report-purchase_return_report','report-sale_return_report','report-damage_report','report-installment_report','report-installment_due_report','report-item_tracking_report','report-price_history_report','report-cash_flow_report','report-available_loyalty_point_report','report-usage_loyalty_point_report'];
       $hasReportPermission = collect($reportPerms)->contains(fn($p) => Auth::user()->can($p));
     @endphp
-    @if($hasReportPermission || Auth::user()->can('denomination-list') || Auth::user()->can('multiple_currency-list') || Auth::user()->can('printer-list') || Auth::user()->can('counter-list') || Auth::user()->can('print_manager-dashboard') || Auth::user()->can('print_manager-settings') || Auth::user()->can('print_manager-test') || Auth::user()->can('print_manager-printers'))
+    @if($hasReportPermission || Auth::user()->can('denomination-list') || Auth::user()->can('multiple_currency-list') || Auth::user()->can('printer-list') || Auth::user()->can('counter-list'))
     <li class="menu-header small">
       <span class="menu-header-text">{{ __('Report & Setting') }}</span>
     </li>
@@ -1259,9 +1261,11 @@
         <li class="menu-item {{ request()->is('reports/customer-receive-report') ? 'active' : '' }}"><a href="{{ route('report.customer-receive-report') }}" class="menu-link"><div>{{ __('Customer Receive Report') }}</div></a></li>
         @endcan
 --}}
+{{-- Disabled for Seglo POS: attendance.
         @can('report-attendance_report')
         <li class="menu-item {{ request()->is('reports/attendance-report') ? 'active' : '' }}"><a href="{{ route('report.attendance-report') }}" class="menu-link"><div>{{ __('Attendance Report') }}</div></a></li>
         @endcan
+--}}
         @can('report-product_profit_report')
         <li class="menu-item {{ request()->is('reports/product-profit-report') ? 'active' : '' }}"><a href="{{ route('report.product-profit-report') }}" class="menu-link"><div>{{ __('Product Profit Report') }}</div></a></li>
         @endcan
@@ -1435,6 +1439,7 @@
     </li>
     @endif
     
+{{-- Disabled for Seglo POS: Print Manager (POS prints via the browser / system default printer).
     @if(Route::has('printmanager.index') && (Auth::user()->can('print_manager-dashboard') || Auth::user()->can('print_manager-settings') || Auth::user()->can('print_manager-test') || Auth::user()->can('print_manager-printers')))
     <li class="menu-item {{ request()->is('print*') ? 'active open' : '' }}">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -1473,6 +1478,7 @@
       </ul>
     </li>
     @endif
+--}}
     @if(! config('app.re', false) && ! config('app.is_saas_env', false))
 {{-- Disabled for Seglo POS.
     @can('security-update')
