@@ -5,6 +5,23 @@
 
     RewriteEngine On
 
+    # Seglo POS security: the web root is the project root, so never serve app internals.
+    # Hidden files (.env, .git, ...) except /.well-known/
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+    # Source, config, logs and vendor (vendor PHP files must never be executable over HTTP)
+    RewriteRule ^(app|bootstrap|config|database|deliverables|Modules|resources|routes|stubs|tests|vendor)(/|$) - [F,L]
+    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L]
+    # Root-level project files (composer.json, *.sql, *.zip, *.log, ...)
+    RewriteRule ^[^/]+\.(env|json|lock|log|md|sql|zip|xml|yml|yaml|sh|bat|ps1)$ - [F,L]
+    RewriteRule ^(artisan|vite-module-loader\.js|vite\.config\.js|postcss\.config\.js|tailwind\.config\.js)$ - [F,L]
+
+    # Folders without an index file (e.g. a stray "sale/" folder) belong to Laravel routes,
+    # not to Apache's directory listing / trailing-slash redirect.
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_FILENAME}/index.php !-f
+    RewriteCond %{REQUEST_FILENAME}/index.html !-f
+    RewriteRule ^ index.php [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

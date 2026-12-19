@@ -410,6 +410,7 @@ class POSPaymentManager {
             if (fill > 0 && self.currentPaymentMethod && !self.currentPaymentMethod.gateway_name) {
                 const isLoyalty = self.currentPaymentMethod.account_type === 'Loyalty Point';
                 $('#payment-amount-input').val(isLoyalty ? self.formatPointsForDisplay(fill) : self.formatNumber(fill));
+                self.updateRemainingAmount(); // Seglo POS: enable Complete Payment for the prefilled amount
             }
         });
 
@@ -421,6 +422,15 @@ class POSPaymentManager {
             // For Cash we allow the raw denomination total (may exceed remaining → change on Add).
             if (total > 0 && self.currentPaymentMethod && self.currentPaymentMethod.account_type === 'Cash') {
                 $('#payment-amount-input').val(self.formatNumber(total));
+            }
+        });
+
+        // Seglo POS: re-check Complete Payment while the amount is typed
+        $(document).on('input', '#payment-amount-input', function() {
+            if (self.isWalkInCustomer()) {
+                const remaining = self.roundMoney(self.totalPayable - self.getTotalPaid());
+                const fullyPaid = Math.abs(remaining) < 0.0001;
+                $('#pos-payment-submit-btn').prop('disabled', !fullyPaid && !self.hasPendingPaymentAmount());
             }
         });
 
@@ -479,6 +489,7 @@ class POSPaymentManager {
             if (fill > 0) {
                 const isLoyalty = self.currentPaymentMethod && self.currentPaymentMethod.account_type === 'Loyalty Point';
                 $('#payment-amount-input').val(isLoyalty ? self.formatPointsForDisplay(fill) : self.formatNumber(fill));
+                self.updateRemainingAmount(); // Seglo POS: enable Complete Payment for the prefilled amount
             }
         });
 
@@ -1218,7 +1229,8 @@ class POSPaymentManager {
         if (walkIn) {
             $dueBtn.hide();
             const fullyPaid = Math.abs(remaining) < 0.0001;
-            $completeBtn.prop('disabled', !fullyPaid);
+            // Seglo POS: a typed-but-not-added amount counts; Complete Payment adds it automatically
+            $completeBtn.prop('disabled', !fullyPaid && !this.hasPendingPaymentAmount());
         } else {
             $dueBtn.show();
             $completeBtn.prop('disabled', false);
@@ -1433,7 +1445,27 @@ class POSPaymentManager {
      * Submit payment
      * @param {boolean} isDueSale - If true, create sale as due (no payment collected). Walk-in Customer must be blocked by caller.
      */
+    /**
+     * Seglo POS: true when an amount is typed in the payment box for the selected method but not
+     * added yet, and there is still something left to pay.
+     */
+    hasPendingPaymentAmount() {
+        if (!this.currentPaymentMethod || !this.currentPaymentMethod.id) return false;
+        if (this.isPaymentMethodAdded(this.currentPaymentMethod.id)) return false;
+        const pending = this.parsePosAmount($('#payment-amount-input').val());
+        return pending > 0 && this.getRemainingPayable() > 0;
+    }
+
     async submitPayment(isDueSale = false) {
+        // Seglo POS: "Complete Payment" without pressing "Add" first adds the typed amount
+        if (!isDueSale && this.hasPendingPaymentAmount()) {
+            const before = this.selectedPayments.length;
+            await this.handleAddPayment();
+            if (this.selectedPayments.length === before) {
+                return; // add failed; handleAddPayment already showed why
+            }
+        }
+
         // Validation (skip payment requirement for due sale)
         if (!isDueSale && this.selectedPayments.length === 0) {
             if (typeof showErrorNotification !== 'undefined') {
