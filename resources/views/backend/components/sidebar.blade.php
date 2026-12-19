@@ -5,7 +5,7 @@
   <div class="app-brand demo">
     <a href="{{ url('/') }}" class="app-brand-link">
       <span class="demo menu-text fw-bold site-logo-sidebar">
-        <img src="{!! lpFaviconLogoUrl(asset('public/uploads/whitelabel/' . (session('white_label.site_logo') ?? 'seglo-pos.png'))) !!}" alt="Site-Logo">
+        <img src="{!! lpFaviconLogoUrl(asset('public/uploads/whitelabel/' . (session('white_label.site_logo') ?? 'seglo-pos.png'))) !!}" alt="Site-Logo" style="height:44px;width:auto;max-width:200px;">
       </span>
     </a>
 
