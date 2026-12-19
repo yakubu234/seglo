@@ -123,8 +123,7 @@
         table.items th { font-weight: 800; text-transform: uppercase; text-align: right; }
         table.items th:first-child, table.items td:first-child { text-align: left; }
         table.items td { text-align: right; }
-        .item-name { font-weight: 800; text-transform: uppercase; }
-        .sku { display: inline-block; border: 1px solid #000; border-radius: 3px; padding: 0 4px; margin-top: 2px; font-size: .85em; font-weight: 700; }
+        .item-name { font-weight: 400; font-size: .92em; }
         .muted { font-size: .85em; }
 
         .sum { width: 100%; border-collapse: collapse; }
@@ -232,12 +231,11 @@
                     <td>
                         <div class="item-name">
                             @if($item)
-                                {{ \Modules\Sale\Support\InvoiceItemDisplay::lineItemNameWithAlternative($item, $invConfig) }}
+                                {{ \Illuminate\Support\Str::title(\Modules\Sale\Support\InvoiceItemDisplay::lineItemNameWithAlternative($item, $invConfig)) }}
                             @else
-                                {{ $detail->custom_item_name ?? '' }}
+                                {{ \Illuminate\Support\Str::title($detail->custom_item_name ?? '') }}
                             @endif
                         </div>
-                        @if(!empty($item?->code))<span class="sku">SKU: {{ $item->code }}</span>@endif
                         @if(!empty($row['serials']))<div class="muted">{{ implode(', ', $row['serials']) }}</div>@endif
                         @if(!empty($detail->menu_note))<div class="muted">{{ $detail->menu_note }}</div>@endif
                     </td>
