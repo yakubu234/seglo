@@ -782,7 +782,12 @@
 .pos-total-amount-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.pos-total-amount-group .pos-pay-with-btn {
+    white-space: nowrap;
 }
 .discount-type-select {
     height: 32px;

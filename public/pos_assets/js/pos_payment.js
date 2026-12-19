@@ -192,8 +192,19 @@ class POSPaymentManager {
 
         // Default payment method button click handler
         function defaultPaymentMethodButtonClick() {
+            // Seglo POS: a method picked from the POS quick buttons wins over the company default (one-shot)
+            let preferredId = self.preferredPaymentId ? String(self.preferredPaymentId) : null;
+            self.preferredPaymentId = null;
+            if (preferredId && !$('.payment-method-btn').filter(function() {
+                return String($(this).data('payment-id')) === preferredId;
+            }).length) {
+                preferredId = null;
+            }
             $('.payment-method-btn').each(function() {
-                if ($(this).data('default') == 'Yes') {
+                const isTarget = preferredId
+                    ? String($(this).data('payment-id')) === preferredId
+                    : $(this).data('default') == 'Yes';
+                if (isTarget) {
                     const paymentId = $(this).data('payment-id');
                     const paymentName = $(this).data('payment-name');
                     const accountType = $(this).data('account-type');

@@ -1748,6 +1748,16 @@ $(document).ready(function() {
         posCartManager.openPaymentModal();
     });
 
+    // Seglo POS: Cash / Bank Transfer / POS Terminal buttons next to Quick Cash.
+    // Open the payment modal with the clicked method preselected.
+    $(document).on('click', '.pos-pay-with-btn', function(e) {
+        e.preventDefault();
+        if (typeof posPaymentManager !== 'undefined') {
+            posPaymentManager.preferredPaymentId = $(this).data('payment-id') || null;
+        }
+        posCartManager.openPaymentModal();
+    });
+
     // Customer display button handler
     $(document).on('click', '.customer-display-btn', function(e) {
         e.preventDefault();

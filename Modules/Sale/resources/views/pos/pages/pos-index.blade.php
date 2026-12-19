@@ -228,10 +228,23 @@
                             <i class="icon-base ti tabler-cash"></i>
                             <span class="xs-mobile-text">{{ __('Quick Cash') }}</span>
                         </button>
-                        <button class="btn btn-primary btn-sm pos-cash-register-btn" id="pos-payment-btn">
-                            <i class="icon-base ti tabler-dots"></i>
-                            <span class="xs-mobile-text">{{ __('More') }}</span>
-                        </button>
+                        {{-- Seglo POS: one button per payment method (replaces "More"); opens the payment modal with it preselected --}}
+                        @foreach(($payment_methods ?? []) as $quickMethod)
+                            @continue($quickMethod->account_type === 'Loyalty Point')
+                            @php
+                                $quickIcon = match ($quickMethod->account_type) {
+                                    'Cash' => 'tabler-wallet',
+                                    'Bank_Account' => 'tabler-building-bank',
+                                    'Card' => 'tabler-credit-card',
+                                    default => 'tabler-receipt',
+                                };
+                            @endphp
+                            <button type="button" class="btn btn-primary btn-sm pos-cash-register-btn pos-pay-with-btn"
+                                    data-payment-id="{{ $quickMethod->id }}" title="{{ __('Pay with') }} {{ $quickMethod->name }}">
+                                <i class="icon-base ti {{ $quickIcon }}"></i>
+                                <span class="xs-mobile-text">{{ $quickMethod->name }}</span>
+                            </button>
+                        @endforeach
                     </div>
                 </div>
             </div>
