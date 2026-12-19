@@ -42,14 +42,14 @@
                 <div class="row">
                     <div class="col-md-3 mb-3">
                         <label class="form-label">{{ __('Date') }} <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control datePicker" id="date" name="date" value="{{ request('date') }}" placeholder="{{ __('Date') }}" required>
+                        <input type="text" class="form-control datePicker" id="date" name="date" value="{{ request('date', now()->toDateString()) }}" placeholder="{{ __('Date') }}" required>
                     </div>
                     <div class="col-md-3 mb-3">
                         <label class="form-label">{{ __('Outlet') }} <span class="text-danger">*</span></label>
                         <select class="form-select select2" id="outlet_id" name="outlet_id" required>
                             <option value="">{{ __('Select Outlet') }}</option>
                             @foreach($outlets as $outlet)
-                                <option value="{{ $outlet->id }}" {{ request('outlet_id') == $outlet->id ? 'selected' : '' }}>
+                                <option value="{{ $outlet->id }}" {{ request('outlet_id', session('outlet.outlet_id')) == $outlet->id ? 'selected' : '' }}>
                                     {{ $outlet->name }}
                                 </option>
                             @endforeach

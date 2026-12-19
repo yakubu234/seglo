@@ -31,11 +31,11 @@
                 <div class="row">
                     <div class="col-md-3 mb-3">
                         <label class="form-label">{{ __('Date From') }}</label>
-                        <input type="text" class="form-control datePicker" id="date_from" name="date_from" value="{{ request('date_from') }}" placeholder="{{ __('Date From') }}">
+                        <input type="text" class="form-control datePicker" id="date_from" name="date_from" value="{{ request('date_from', now()->toDateString()) }}" placeholder="{{ __('Date From') }}">
                     </div>
                     <div class="col-md-3 mb-3">
                         <label class="form-label">{{ __('Date To') }}</label>
-                        <input type="text" class="form-control datePicker" id="date_to" name="date_to" value="{{ request('date_to') }}" placeholder="{{ __('Date To') }}">
+                        <input type="text" class="form-control datePicker" id="date_to" name="date_to" value="{{ request('date_to', now()->toDateString()) }}" placeholder="{{ __('Date To') }}">
                     </div>
                     <div class="col-md-3 mb-3">
                         <label class="form-label">{{ __('Outlet') }}</label>

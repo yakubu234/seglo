@@ -201,6 +201,8 @@ $(async function () {
     }
 
     $('#applyFilter').on('click', loadReport);
+    // Seglo POS: load today's figures as soon as the report opens
+    if ($('#date_from').val() && $('#date_to').val()) { loadReport(); }
     $('#report_type').on('change', function () {
         let reportTitles = {
             'tax-summary': language_key.GSTTaxSummaryReport || 'GST Tax Summary Report',
