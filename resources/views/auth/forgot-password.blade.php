@@ -6,7 +6,7 @@
             <!-- Logo -->
             <div class="app-brand justify-content-center mb-6">
                 <a href="{{ route('login') }}" class="app-brand-link login-page">
-                    <img src="{!! lpFaviconLogoUrl(asset('public/uploads/whitelabel/' . (getWhiteLabel('site_logo') ?? 'seglo-pos.svg'))) !!}" alt="Site Logo" class="app-brand-logo">
+                    <img src="{!! lpFaviconLogoUrl(asset('public/uploads/whitelabel/' . (getWhiteLabel('site_logo') ?? 'seglo-pos.png'))) !!}" alt="Site Logo" class="app-brand-logo">
                 </a>
             </div>
             <!-- /Logo -->

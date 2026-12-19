@@ -265,7 +265,7 @@
             @if(defined('LP') && strtoupper((string) LP) === 'BD' && defined('LP_BD_FAVICON_LOGO_DATA_URI'))
             <img src="{{ constant('LP_BD_FAVICON_LOGO_DATA_URI') }}" alt="Logo" class="h-12 mx-auto mb-3 object-contain" id="install-header-logo">
             @else
-            <img src="{{ asset('public/uploads/whitelabel/seglo-pos.svg') }}" alt="{{ config('app.name', 'Seglo POS') }}" class="h-12 mx-auto mb-3 object-contain" id="install-header-logo">
+            <img src="{{ asset('public/uploads/whitelabel/seglo-pos.png') }}" alt="{{ config('app.name', 'Seglo POS') }}" class="h-12 mx-auto mb-3 object-contain" id="install-header-logo">
             @endif
         </header>
 

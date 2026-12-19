@@ -13,7 +13,7 @@
         </div>
         <div class="display-logo">
             @if(session('white_label.site_logo'))
-                <img src="{!! lpFaviconLogoUrl(asset('public/uploads/whitelabel/' . (session('white_label.site_logo') ?? 'seglo-pos.svg'))) !!}" alt="Logo" class="logo-img">
+                <img src="{!! lpFaviconLogoUrl(asset('public/uploads/whitelabel/' . (session('white_label.site_logo') ?? 'seglo-pos.png'))) !!}" alt="Logo" class="logo-img">
             @endif
         </div>
     </div>

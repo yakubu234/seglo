@@ -41,7 +41,7 @@ class ConfigurationSeeder extends Seeder
                 'site_footer' => 'Seglo POS',
                 'site_title' => 'Seglo POS',
                 'site_link' => url('/'),
-                'site_logo' => 'seglo-pos.svg',
+                'site_logo' => 'seglo-pos.png',
                 'site_favicon' => 'initial-fav.ico',
             ]),
             'collect_tax' => 'Yes',
