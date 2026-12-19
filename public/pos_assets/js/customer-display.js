@@ -189,8 +189,8 @@ class CustomerDisplayManager {
                     ${medicineExpiryDisplay}
                 </td>
                 <td class="qty-col">${this.formatNumber(item.quantity || 1)}</td>
-                <td class="price-col">${this.formatNumber(item.unit_price || 0)}</td>
-                <td class="total-col">${this.formatNumber(item.total || 0)}</td>
+                <td class="price-col">${this.formatMoney(item.unit_price || 0)}</td>
+                <td class="total-col">${this.formatMoney(item.total || 0)}</td>
             </tr>
         `);
     }
@@ -207,16 +207,26 @@ class CustomerDisplayManager {
         }
 
         $summary.show();
-        $('#customer-display-subtotal').text(this.formatNumber(this.cartSummary.subtotal || 0));
-        $('#customer-display-tax').text(this.formatNumber(this.cartSummary.tax || 0));
-        $('#customer-display-discount').text(this.formatNumber(this.cartSummary.discount || 0));
-        $('#customer-display-shipping').text(this.formatNumber(this.cartSummary.shipping || 0));
-        $('#customer-display-total').text(this.formatNumber(this.cartSummary.total || 0));
+        $('#customer-display-subtotal').text(this.formatMoney(this.cartSummary.subtotal || 0));
+        $('#customer-display-tax').text(this.formatMoney(this.cartSummary.tax || 0));
+        $('#customer-display-discount').text(this.formatMoney(this.cartSummary.discount || 0));
+        $('#customer-display-shipping').text(this.formatMoney(this.cartSummary.shipping || 0));
+        $('#customer-display-total').text(this.formatMoney(this.cartSummary.total || 0));
     }
 
     /**
      * Format number - show decimals only if needed
      */
+    /**
+     * Seglo POS: display-only money format with thousands separators (e.g. 1,250,000.00).
+     * Never use for <input> values: those are parsed back with parseFloat.
+     */
+    formatMoney(num) {
+        const n = parseFloat(num);
+        if (!Number.isFinite(n)) return '0.00';
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     formatNumber(num) {
         if (num === null || num === undefined || isNaN(num)) {
             return '0.00';

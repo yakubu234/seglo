@@ -962,7 +962,7 @@ $(function() {
         // Fallback to simple formatting
         const numValue = parseFloat(amount);
         const precision = company_session_data.precision || 2;
-        return numValue.toFixed(precision);
+        return numValue.toLocaleString('en-US', { minimumFractionDigits: precision, maximumFractionDigits: precision });
     }
 
     /**
@@ -1552,7 +1552,7 @@ $(function() {
             if (product) {
                 // Get company data to check direct cart setting
                 const companyData = JSON.parse($('#company_data').val() || '{}');
-                const directCart = companyData.direct_cart || 'No';
+                const directCart = 'Yes'; // Seglo POS: always add to cart with qty 1; the cart row edit icon opens the product modal
                 const productType = product.type || '';
                 
                 // Check if product can be added directly to cart
@@ -1670,7 +1670,7 @@ $(function() {
                     
                     // Get company data to check direct cart setting
                     const companyData = JSON.parse($('#company_data').val() || '{}');
-                    const directCart = companyData.direct_cart || 'No';
+                    const directCart = 'Yes'; // Seglo POS: always add to cart with qty 1; the cart row edit icon opens the product modal
                     const productType = product.type || '';
                     
                     // Check if product can be added directly to cart

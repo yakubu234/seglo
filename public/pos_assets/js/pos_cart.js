@@ -410,7 +410,7 @@ class POSCartManager {
                 const row = $(`
                     <tr>
                         <td>${this.escapeHtml(tax.name)}</td>
-                        <td class="text-end">${this.formatNumber(tax.amount)}</td>
+                        <td class="text-end">${this.formatMoney(tax.amount)}</td>
                     </tr>
                 `);
                 $tbody.append(row);
@@ -552,7 +552,7 @@ class POSCartManager {
                     // Update total display
                     const $total = $row.find('.item-total');
                     if ($total.length) {
-                        $total.text(this.formatNumber(item.total));
+                        $total.text(this.formatMoney(item.total));
                     }
                 } else {
                     this.renderCart();
@@ -715,7 +715,7 @@ class POSCartManager {
                 // Update total display
                 const $total = $row.find('.item-total');
                 if ($total.length) {
-                    $total.text(this.formatNumber(item.total));
+                    $total.text(this.formatMoney(item.total));
                 }
             } else {
                 this.renderCart();
@@ -748,7 +748,7 @@ class POSCartManager {
                 // Update total display only, keep input value as user typed it
                 const $total = $row.find('.item-total');
                 if ($total.length) {
-                    $total.text(this.formatNumber(item.total));
+                    $total.text(this.formatMoney(item.total));
                 }
             } else {
                 // On blur, format and re-render to ensure proper display
@@ -943,7 +943,7 @@ class POSCartManager {
         // For free items: hide unit price, discount, and subtotal - show only quantity
         const priceDisplay = isPromotionFreeItem ? '<span class="text-muted">—</span>' : `<input class="common-input unit-price number-input" value="${this.formatNumber(item.unit_price)}" type="text" ${priceDisabledAttr} ${priceReadonlyAttr}>`;
         const discountDisplayCell = isPromotionFreeItem ? '<span class="text-muted">—</span>' : `<input class="common-input item-discount discount-format" value="${discountDisplay}" min="0" type="text" data-discount-type="${item.discount_type || 'fixed'}" ${discountDisabledAttr} ${discountReadonlyAttr}>`;
-        const totalDisplay = isPromotionFreeItem ? '<span class="text-muted">—</span>' : `<span class="item-total">${this.formatNumber(item.total)}</span>`;
+        const totalDisplay = isPromotionFreeItem ? '<span class="text-muted">—</span>' : `<span class="item-total">${this.formatMoney(item.total)}</span>`;
 
         return $(`
             <tr data-product-id="${item.product_id}" data-cart-index="${cartIndex}" ${isPromotionFreeItem ? 'data-is-free-item="true"' : ''} ${isPromotionFreeItem && item.promotion_main_item_id != null ? `data-promotion-main-item-id="${item.promotion_main_item_id}"` : ''}>
@@ -1195,17 +1195,17 @@ class POSCartManager {
         const total = subtotal - cartDiscountAmount + totalExclusiveTax + shipping;
 
         // Update displays
-        $('#pos-subtotal').text(this.formatNumber(subtotal));
-        $('#pos-tax').text(this.formatNumber(totalExclusiveTax));
+        $('#pos-subtotal').text(this.formatMoney(subtotal));
+        $('#pos-tax').text(this.formatMoney(totalExclusiveTax));
         if (totalInclusiveTax > 0) {
-            $('#pos-tax-inclusive').text('(Incl. ' + this.formatNumber(totalInclusiveTax) + ')').show();
+            $('#pos-tax-inclusive').text('(Incl. ' + this.formatMoney(totalInclusiveTax) + ')').show();
         } else {
             $('#pos-tax-inclusive').hide();
         }
-        $('#pos-total-amount').text(this.formatNumber(total));
+        $('#pos-total-amount').text(this.formatMoney(total));
 
         const totalDiscount = totalItemDiscount + cartDiscountAmount;
-        $('.show-total-discount-value').text(this.formatNumber(totalDiscount));
+        $('.show-total-discount-value').text(this.formatMoney(totalDiscount));
 
         // Save: pass totalExclusiveTax + totalInclusiveTax for display, total is correct
         this.saveCartSummaryToStorage(subtotal, totalExclusiveTax + totalInclusiveTax, totalDiscount, shipping, total);
@@ -1314,6 +1314,16 @@ class POSCartManager {
         }
     }
     
+    /**
+     * Seglo POS: display-only money format with thousands separators (e.g. 1,250,000.00).
+     * Never use for <input> values: those are parsed back with parseFloat.
+     */
+    formatMoney(num) {
+        const n = parseFloat(num);
+        if (!Number.isFinite(n)) return '0.00';
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     formatNumber(num) {
         if (num === null || num === undefined || isNaN(num)) {
             return '0';
@@ -1644,7 +1654,7 @@ class POSCartManager {
 
         // Update total in payment modal
         const totalPayable = parseFloat($('#pos-total-amount').text().replace(/,/g, '')) || 0;
-        $('#pos-payment-total').text(this.formatNumber(totalPayable));
+        $('#pos-payment-total').text(this.formatMoney(totalPayable));
 
         // Show payment modal (placeholder - will be implemented later)
         const modal = new bootstrap.Modal(document.getElementById('modal_pos_payment'));

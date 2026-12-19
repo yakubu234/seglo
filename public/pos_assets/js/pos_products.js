@@ -417,7 +417,7 @@ class POSProductsDisplay {
 
                 // Get company data from session
                 const companyData = JSON.parse($('#company_data').val() || '{}');
-                const directCart = companyData.direct_cart || 'No';
+                const directCart = 'Yes'; // Seglo POS: always add to cart with qty 1; the cart row edit icon opens the product modal
                 const productType = product.type || '';
 
                 // Variation_Product always requires modal to select variation
@@ -627,7 +627,7 @@ class POSProductsDisplay {
      */
     createProductCard(product) {
         // Format price
-        const price = this.formatPrice(product.sale_price || 0);
+        const price = this.formatMoney(product.sale_price || 0);
         
         // Get stock information (if available, otherwise show N/A)
         // Store stock as number for validation, handle null/undefined
@@ -686,6 +686,15 @@ class POSProductsDisplay {
                 </div>
             </div>
         `);
+    }
+
+    /**
+     * Seglo POS: display-only money format with thousands separators.
+     */
+    formatMoney(num) {
+        const n = parseFloat(num);
+        if (!Number.isFinite(n)) return '0.00';
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     /**
@@ -840,7 +849,7 @@ class POSProductsDisplay {
 
             // Get company data from session
             const companyData = JSON.parse($('#company_data').val() || '{}');
-            const directCart = companyData.direct_cart || 'No';
+            const directCart = 'Yes'; // Seglo POS: always add to cart with qty 1; the cart row edit icon opens the product modal
             const productType = product.type || '';
 
             // Variation_Product always requires modal to select variation
@@ -920,7 +929,7 @@ class POSProductsDisplay {
 
                         // Get company data from session
                         const companyData = JSON.parse($('#company_data').val() || '{}');
-                        const directCart = companyData.direct_cart || 'No';
+                        const directCart = 'Yes'; // Seglo POS: always add to cart with qty 1; the cart row edit icon opens the product modal
                         const productType = product.type || '';
 
                         // Variation_Product always requires modal to select variation
@@ -1991,7 +2000,7 @@ class POSProductsDisplay {
                         <input type="text" class="form-control number-input form-control-sm combo-item-unit-price" 
                                data-index="${index}" value="${this.formatPrice(unitPrice)}" min="0" step="0.01">
                     </td>
-                    <td class="combo-item-total" data-index="${index}">${this.formatPrice(total)}</td>
+                    <td class="combo-item-total" data-index="${index}">${this.formatMoney(total)}</td>
                     <td>
                         <select class="form-select form-select-sm combo-item-employee" data-index="${index}">
                             <option value="">Select Employee</option>
@@ -2071,7 +2080,7 @@ class POSProductsDisplay {
         const unitPrice = parseFloat(String($row.find('.combo-item-unit-price').val() || '').replace(/,/g, '')) || 0;
         const total = quantity * unitPrice;
         
-        $row.find('.combo-item-total').text(this.formatPrice(total));
+        $row.find('.combo-item-total').text(this.formatMoney(total));
         
         // Update main price field and total
         this.calculateComboItemsTotal();
@@ -2087,9 +2096,9 @@ class POSProductsDisplay {
             total += parseFloat(totalText) || 0;
         });
         
-        $('#pos_item_info_combo_total_price').text(this.formatPrice(total));
+        $('#pos_item_info_combo_total_price').text(this.formatMoney(total));
         $('#pos_item_info_price').val(total);
-        $('#pos_item_info_total').val(this.formatPrice(total));
+        $('#pos_item_info_total').val(this.formatMoney(total));
     }
 
     /**
@@ -2158,10 +2167,10 @@ class POSProductsDisplay {
         $('#pos_item_info_sale_price').val(salePrice || 0);
         $('#pos_item_info_whole_sale_price').val(wholeSalePrice || 0);
 
-        $('#pos_item_info_purchase_price_display').text(this.formatPrice(lastThreeAvgPurchase || 0));
-        $('#pos_item_info_last_purchase_price_display').text(this.formatPrice(lastPurchasePrice || 0));
-        $('#pos_item_info_sale_price_display').text(this.formatPrice(salePrice || 0));
-        $('#pos_item_info_whole_sale_price_display').text(this.formatPrice(wholeSalePrice || 0));
+        $('#pos_item_info_purchase_price_display').text(this.formatMoney(lastThreeAvgPurchase || 0));
+        $('#pos_item_info_last_purchase_price_display').text(this.formatMoney(lastPurchasePrice || 0));
+        $('#pos_item_info_sale_price_display').text(this.formatMoney(salePrice || 0));
+        $('#pos_item_info_whole_sale_price_display').text(this.formatMoney(wholeSalePrice || 0));
 
         const selectedPriceType = $('input[name="pos_item_info_price_type"]:checked').val() || 'sale';
         let priceToSet = 0;
@@ -2270,7 +2279,7 @@ class POSProductsDisplay {
         }
 
         const total = Math.max(0, subtotal - discountAmount);
-        $('#pos_item_info_total').val(total.toFixed(2));
+        $('#pos_item_info_total').val(this.formatMoney(total));
     }
 
     /**
@@ -2287,7 +2296,7 @@ class POSProductsDisplay {
         let unitPrice = parseFloat($('#pos_item_info_price').val()) || 0;
         const discountInput = $('#pos_item_info_discount').val().toString().trim();
         const discountType = $('#pos_item_info_discount_type').val();
-        let total = parseFloat($('#pos_item_info_total').val()) || 0;
+        let total = parseFloat(String($('#pos_item_info_total').val()).replace(/,/g, '')) || 0;
         
         // Handle Combo_Product - get price from combo items total
         const isComboProduct = productType === 'Combo_Product';

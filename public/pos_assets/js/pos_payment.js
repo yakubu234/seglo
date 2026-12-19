@@ -680,9 +680,9 @@ class POSPaymentManager {
         finalAmount = this.clampPaymentLineAmount(finalAmount);
         if (finalAmount <= 0) {
             if (typeof showErrorNotification !== 'undefined') {
-                showErrorNotification(`Payment amount cannot exceed remaining payable (${this.formatNumber(maxRemaining)}).`);
+                showErrorNotification(`Payment amount cannot exceed remaining payable (${this.formatMoney(maxRemaining)}).`);
             } else {
-                alert(`Payment amount cannot exceed remaining payable (${this.formatNumber(maxRemaining)}).`);
+                alert(`Payment amount cannot exceed remaining payable (${this.formatMoney(maxRemaining)}).`);
             }
             return;
         }
@@ -695,7 +695,7 @@ class POSPaymentManager {
         if (!isCash && finalAmount < rawGivenAmount - 0.0001) {
             $('#payment-amount-input').val(this.formatNumber(finalAmount));
             if (typeof showInfoNotification !== 'undefined') {
-                showInfoNotification(`Amount adjusted to remaining payable (${this.formatNumber(finalAmount)}).`);
+                showInfoNotification(`Amount adjusted to remaining payable (${this.formatMoney(finalAmount)}).`);
             }
         }
 
@@ -769,9 +769,9 @@ class POSPaymentManager {
         }
         if (lineAmount <= 0) {
             if (typeof showErrorNotification !== 'undefined') {
-                showErrorNotification(`Payment amount cannot exceed remaining payable (${this.formatNumber(this.getRemainingPayable())}).`);
+                showErrorNotification(`Payment amount cannot exceed remaining payable (${this.formatMoney(this.getRemainingPayable())}).`);
             } else {
-                alert(`Payment amount cannot exceed remaining payable (${this.formatNumber(this.getRemainingPayable())}).`);
+                alert(`Payment amount cannot exceed remaining payable (${this.formatMoney(this.getRemainingPayable())}).`);
             }
             return;
         }
@@ -912,9 +912,9 @@ class POSPaymentManager {
             const baseForRow = payment.multi_currency === 'Yes' && parseFloat(payment.multi_currency_rate) > 0
                 ? parseFloat(payment.amount) / parseFloat(payment.multi_currency_rate)
                 : parseFloat(payment.amount);
-            let amtHtml = this.formatNumber(baseForRow);
+            let amtHtml = this.formatMoney(baseForRow);
             if (payment.multi_currency === 'Yes' && payment.currency_type) {
-                amtHtml += ` <small class="text-muted">(${this.formatNumber(payment.amount)} ${this.escapeHtml(payment.currency_type)})</small>`;
+                amtHtml += ` <small class="text-muted">(${this.formatMoney(payment.amount)} ${this.escapeHtml(payment.currency_type)})</small>`;
             }
             const row = $(`
                 <tr>
@@ -1172,15 +1172,15 @@ class POSPaymentManager {
         const changeAmount = this.getChangeAmount();
         const remaining = this.roundMoney(this.totalPayable - totalPaid);
 
-        $('#payment-summary-total').text(this.formatNumber(totalPaid));
-        $('#payment-remaining-amount').text(this.formatNumber(remaining));
+        $('#payment-summary-total').text(this.formatMoney(totalPaid));
+        $('#payment-remaining-amount').text(this.formatMoney(remaining));
 
         // Given / Change rows — only show when an overpayment occurred (change > 0).
         const $givenRow = $('#payment-summary-given-row');
         const $changeRow = $('#payment-summary-change-row');
         if (changeAmount > 0) {
-            $('#payment-summary-given').text(this.formatNumber(totalGiven));
-            $('#payment-summary-change').text(this.formatNumber(changeAmount));
+            $('#payment-summary-given').text(this.formatMoney(totalGiven));
+            $('#payment-summary-change').text(this.formatMoney(changeAmount));
             $givenRow.show();
             $changeRow.show();
         } else {
@@ -1229,7 +1229,7 @@ class POSPaymentManager {
             const value = self.parsePosAmount($(this).data('value'));
             total += count * value;
         });
-        $('#denomination-total').text(this.formatNumber(total));
+        $('#denomination-total').text(this.formatMoney(total));
         return this.roundMoney(total);
     }
 
@@ -1253,7 +1253,7 @@ class POSPaymentManager {
      */
     openPaymentModal(totalPayable) {
         this.totalPayable = this.roundMoney(this.parsePosAmount(totalPayable));
-        $('#pos-payment-total').text(this.formatNumber(this.totalPayable));
+        $('#pos-payment-total').text(this.formatMoney(this.totalPayable));
         this.resetPaymentModal();
         
         // Ensure denomination section is hidden initially
@@ -1286,7 +1286,7 @@ class POSPaymentManager {
         if (!customerId) {
             $name.text('—');
             $phone.text('—');
-            $prevDue.text(this.formatNumber(0));
+            $prevDue.text(this.formatMoney(0));
             this.lastCustomerLoyaltyInfo = null;
             if ($loyaltyRow.length) {
                 $loyaltyRow.hide();
@@ -1299,7 +1299,7 @@ class POSPaymentManager {
 
         if (walkInCustomerId !== undefined && walkInCustomerId !== '' && String(customerId) === String(walkInCustomerId)) {
             $phone.text('—');
-            $prevDue.text(this.formatNumber(0));
+            $prevDue.text(this.formatMoney(0));
             this.lastCustomerLoyaltyInfo = null;
             if ($loyaltyRow.length) {
                 $loyaltyRow.hide();
@@ -1321,7 +1321,7 @@ class POSPaymentManager {
                 const ph = (data.phone || '').trim();
                 $phone.text(ph !== '' ? ph : '—');
                 const prev = parseFloat(data.previous_due);
-                $prevDue.text(this.formatNumber(Number.isFinite(prev) ? prev : 0));
+                $prevDue.text(this.formatMoney(Number.isFinite(prev) ? prev : 0));
 
                 if ($loyaltyRow.length && $loyaltyPts.length) {
                     if (data.loyalty_enabled && data.loyalty_applicable) {
@@ -1336,7 +1336,7 @@ class POSPaymentManager {
                                 parts.push(`${minPts} pts min. to redeem`);
                             }
                             if (rate > 0 && Number.isFinite(avail)) {
-                                parts.push(`max ${this.formatNumber(avail * rate)} from points`);
+                                parts.push(`max ${this.formatMoney(avail * rate)} from points`);
                             }
                             if (parts.length) {
                                 $loyaltyHint.text(parts.join(' · '));
@@ -1358,7 +1358,7 @@ class POSPaymentManager {
 
         this.lastCustomerLoyaltyInfo = null;
         $phone.text('—');
-        $prevDue.text(this.formatNumber(0));
+        $prevDue.text(this.formatMoney(0));
         if ($loyaltyRow.length) {
             $loyaltyRow.hide();
         }
@@ -1391,7 +1391,7 @@ class POSPaymentManager {
             const currentDue = parseFloat(data.current_due) || 0;
             return {
                 allowed: false,
-                message: `Customer credit limit exceeded. Credit limit: ${this.formatNumber(creditLimit)}, Current due: ${this.formatNumber(currentDue)}, Available credit: ${this.formatNumber(availableCredit)}. This sale would add ${this.formatNumber(dueAmount)} as due.`
+                message: `Customer credit limit exceeded. Credit limit: ${this.formatMoney(creditLimit)}, Current due: ${this.formatMoney(currentDue)}, Available credit: ${this.formatMoney(availableCredit)}. This sale would add ${this.formatMoney(dueAmount)} as due.`
             };
         } catch (e) {
             console.warn('Credit limit check failed:', e);
@@ -1436,7 +1436,7 @@ class POSPaymentManager {
         const freshTotal = this.parsePosAmount($('#pos-total-amount').text());
         if (freshTotal > 0) {
             this.totalPayable = this.roundMoney(freshTotal);
-            $('#pos-payment-total').text(this.formatNumber(this.totalPayable));
+            $('#pos-payment-total').text(this.formatMoney(this.totalPayable));
         }
 
         const totalPaid = isDueSale ? 0 : this.getTotalPaid();
@@ -1447,9 +1447,9 @@ class POSPaymentManager {
         if (!isDueSale && this.isWalkInCustomer()) {
             if (remaining > 0.0001) {
                 if (typeof showErrorNotification !== 'undefined') {
-                    showErrorNotification(`Walk-in customers must pay the full amount. Remaining: ${this.formatNumber(remaining)}.`);
+                    showErrorNotification(`Walk-in customers must pay the full amount. Remaining: ${this.formatMoney(remaining)}.`);
                 } else {
-                    alert(`Walk-in customers must pay the full amount. Remaining: ${this.formatNumber(remaining)}.`);
+                    alert(`Walk-in customers must pay the full amount. Remaining: ${this.formatMoney(remaining)}.`);
                 }
                 return;
             }
@@ -1482,8 +1482,8 @@ class POSPaymentManager {
 
         // Warn if underpaid (but allow if user confirms) — not for due sale or Walk-in Customer
         if (!isDueSale && remaining > 0.0001 && !this.isWalkInCustomer()) {
-            const confirmMsg = `Total paid (${this.formatNumber(totalPaid)}) is less than total payable (${this.formatNumber(this.totalPayable)}).
-            Remaining: ${this.formatNumber(remaining)}.
+            const confirmMsg = `Total paid (${this.formatMoney(totalPaid)}) is less than total payable (${this.formatMoney(this.totalPayable)}).
+            Remaining: ${this.formatMoney(remaining)}.
             Do you want to proceed?`;
     
             const result = await Swal.fire({
@@ -1893,6 +1893,16 @@ class POSPaymentManager {
     /**
      * Format number - show decimals only if needed
      */
+    /**
+     * Seglo POS: display-only money format with thousands separators (e.g. 1,250,000.00).
+     * Never use for <input> values: those are parsed back with parseFloat.
+     */
+    formatMoney(num) {
+        const n = parseFloat(num);
+        if (!Number.isFinite(n)) return '0.00';
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     formatNumber(num) {
         if (num === null || num === undefined || isNaN(num)) {
             return '0.00';
