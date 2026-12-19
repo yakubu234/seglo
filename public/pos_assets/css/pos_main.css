@@ -867,6 +867,55 @@
 .pos-cart-items tbody .item-qty {
     width: 60px;
 }
+/* Seglo POS: touch-spin quantity box */
+.pos-cart-items .qty-spin {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid #087f82;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    height: 34px;
+}
+.pos-cart-items .qty-spin .qty-spin-btn {
+    width: 32px;
+    border: none;
+    background: #e8f4f4;
+    color: #087f82;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+}
+.pos-cart-items .qty-spin .qty-spin-btn:hover,
+.pos-cart-items .qty-spin .qty-spin-btn:active {
+    background: #087f82;
+    color: #fff;
+}
+.pos-cart-items tbody .qty-spin .item-qty {
+    width: 46px;
+    border: none;
+    border-left: 1px solid #cfe5e5;
+    border-right: 1px solid #cfe5e5;
+    border-radius: 0;
+    font-weight: 600;
+}
+.pos-cart-items tbody .qty-spin .item-qty:focus,
+.pos-cart-items tbody .qty-spin .item-qty:hover {
+    box-shadow: none;
+}
+.pos-cart-items .qty-spin.is-disabled {
+    border-color: #d0d0d0;
+    opacity: 0.6;
+}
+.pos-cart-items .qty-spin.is-disabled .qty-spin-btn {
+    cursor: not-allowed;
+    background: #f2f2f2;
+    color: #999;
+}
 .pos-cart-items tbody .unit-price {
     width: 80px;
 }

@@ -92,6 +92,38 @@ class POSCartManager {
             }, 1000);
         });
 
+        // Seglo POS: touch-spin +/- buttons around the cart quantity (step 1; minus stops at 1)
+        // Keep focus where it is on press, so a typed qty's blur re-render doesn't swallow the click
+        $(document).on('mousedown', '.qty-spin-btn', function(e) {
+            e.preventDefault();
+        });
+        $(document).on('click', '.qty-spin-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const $btn = $(this);
+            const $input = $btn.siblings('.item-qty');
+            if ($btn.prop('disabled') || $input.prop('readonly') || $input.prop('disabled')) return;
+            const row = $btn.closest('tr');
+            const productId = row.data('product-id');
+            const cartIndex = row.data('cart-index');
+            const fieldKey = `qty-${cartIndex}`;
+            if (self.inputTimeouts[fieldKey]) {
+                clearTimeout(self.inputTimeouts[fieldKey]);
+            }
+            const current = parseFloat($input.val()) || 0;
+            let quantity;
+            if ($btn.hasClass('qty-plus')) {
+                quantity = Math.floor(current) + 1;
+            } else {
+                // Whole-number step down; stop at 1 (use the delete icon to remove the item)
+                quantity = current > 1 ? Math.ceil(current) - 1 : current;
+                if (quantity === current) return;
+            }
+            $input.val(quantity);
+            self.updateItemQuantity(productId, quantity, false, cartIndex);
+            self.editingFields.delete(fieldKey);
+        });
+
         // Handle blur for immediate update when user leaves field
         $(document).on('blur', '.item-qty', function(e) {
             const $input = $(this);
@@ -962,7 +994,11 @@ class POSCartManager {
                     </div>
                 </td>
                 <td>
-                    <input class="common-input item-qty number-input" value="${this.formatNumber(item.quantity)}" min="0.001" step="0.001" type="text" ${quantityDisabledAttr} ${quantityReadonlyAttr}>
+                    <div class="qty-spin${quantityDisabledAttr ? ' is-disabled' : ''}">
+                        <button type="button" class="qty-spin-btn qty-minus" aria-label="Decrease quantity" ${quantityDisabledAttr}>&minus;</button>
+                        <input class="common-input item-qty number-input" value="${this.formatNumber(item.quantity)}" min="0.001" step="0.001" type="text" inputmode="decimal" ${quantityDisabledAttr} ${quantityReadonlyAttr}>
+                        <button type="button" class="qty-spin-btn qty-plus" aria-label="Increase quantity" ${quantityDisabledAttr}>+</button>
+                    </div>
                 </td>
                 <td>
                     ${priceDisplay}
