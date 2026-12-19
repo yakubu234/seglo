@@ -40,7 +40,19 @@ $(async function () {
         url: base_url + route_path,
         type: 'GET',
         error: function(xhr, error, thrown) {
-          window.location.reload();
+          // Session expired / not logged in: reload once so the user lands on login.
+          if (xhr.status === 401 || xhr.status === 419) {
+            window.location.reload();
+            return;
+          }
+          // Any other failure: show it instead of reloading in an endless loop.
+          console.error('Employee list failed to load:', xhr.status, xhr.responseText);
+          const msg = (xhr.responseJSON && xhr.responseJSON.message) || thrown || error || 'Unknown error';
+          $('.datatables-basic tbody').html(
+            '<tr><td colspan="7" class="text-center text-danger">Failed to load employees (' +
+            xhr.status + '): ' + $('<div>').text(msg).html() + '</td></tr>'
+          );
+          $('.dt-processing, .dataTables_processing').hide();
         }
       },
       columns: [

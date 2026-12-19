@@ -20,6 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Honour X-Forwarded-* headers from the hosting proxy / SSL terminator (e.g. Cloudflare),
+        // so url() generates https:// links and the browser does not block them as mixed content.
+        $middleware->trustProxies(at: '*');
+
         $middleware->web(prepend: [
             \App\Http\Middleware\VerifyInstallationIntegrity::class,
         ]);

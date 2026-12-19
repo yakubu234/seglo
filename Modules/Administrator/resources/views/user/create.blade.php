@@ -60,9 +60,9 @@
                         </div>
                         <div class="col-12 col-md-6 col-lg-4">
                             <div class="mb-5">
-                                <label class="form-label" for="username_email_phone">{{ __('Username') }}, {{ __('Email') }} {{ __('or') }} {{ __('Phone') }}  {!! requiredField() !!}</label>
-                                <input type="text" class="form-control @error('email') is-invalid @enderror" 
-                                    placeholder="{{ __('Username') }}, {{ __('Email') }} {{ __('or') }} {{ __('Phone') }}" name="email" id="username_email_phone" 
+                                <label class="form-label" for="email">{{ __('Email') }} {!! requiredField() !!}</label>
+                                <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                    placeholder="{{ __('Email') }}" name="email" id="email" maxlength="55"
                                     value="{{ old('email', isset($user) ? $user->email : '') }}" autocomplete="off" />
                                 @error('email')
                                     <div class="invalid-feedback">{{ $message }}</div>
