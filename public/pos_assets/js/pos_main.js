@@ -686,6 +686,11 @@ $(function() {
                 break;
         }
 
+        // Seglo POS: a single receipt page (80mm by default, A4 selectable on the page),
+        // so use one popup size that fits both previews and the paper-size toolbar.
+        width = 900;
+        height = 800;
+
         return {
             format: invoiceFormat,
             width: width,

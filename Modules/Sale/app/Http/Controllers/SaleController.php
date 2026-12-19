@@ -124,6 +124,16 @@ class SaleController extends Controller
 
             
 
+            // Seglo POS: one receipt layout for every sale print. It opens on 80mm thermal paper
+            // by default; A4 can be chosen on the print page (or with ?size=a4).
+            $sale->loadMissing('saleDetails.item.saleUnit');
+            return response()
+                ->view('sale::sale.receipt-invoice', compact('sale'))
+                ->header('Cache-Control', 'no-cache, no-store, must-revalidate')
+                ->header('Pragma', 'no-cache')
+                ->header('Expires', '0');
+
+            // Previous format-specific templates (kept for reference):
             // Return appropriate view based on invoice format (with no-cache headers to prevent wrong format on refresh)
             $viewName = match ($invoiceFormat) {
                 '56mm' => 'sale::sale.56mm-invoice',
