@@ -51,7 +51,7 @@ Route::middleware('redirect.if.installed')
         Route::get('/database', [InstallController::class, 'database'])->name('database');
         Route::post('/database', [InstallController::class, 'storeDatabase'])->name('database.store');
         Route::get('/complete', [InstallController::class, 'complete'])->name('complete');
-        Route::get('/uninstall-complete', [InstallController::class, 'uninstallComplete'])->name('uninstall_complete');
+        // Route::get('/uninstall-complete', [InstallController::class, 'uninstallComplete'])->name('uninstall_complete'); // uninstall removed
     });
 
 /*
@@ -111,9 +111,9 @@ Route::middleware(['redirect.if.not.installed'])->group(function () {
         ->name('language.switch');
 });
 
-// Uninstall license (when app is installed)
-Route::get('uninstall-license', [InstallController::class, 'uninstall'])->name('uninstall.license');
-Route::post('uninstall-license', [InstallController::class, 'uninstallLicense'])->name('uninstall.submit');
+// Uninstall license — removed for Seglo POS (the app must not be uninstallable from the UI).
+// Route::get('uninstall-license', [InstallController::class, 'uninstall'])->name('uninstall.license');
+// Route::post('uninstall-license', [InstallController::class, 'uninstallLicense'])->name('uninstall.submit');
 
 /*
 |--------------------------------------------------------------------------

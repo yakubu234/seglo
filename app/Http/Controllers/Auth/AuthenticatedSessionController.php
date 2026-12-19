@@ -278,9 +278,9 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         if ($request->expectsJson() || $request->ajax()) {
-            return response()->json(['redirect' => url('/')]);
+            return response()->json(['redirect' => route('login')]);
         }
 
-        return redirect('/');
+        return redirect()->route('login');
     }
 }

@@ -290,12 +290,12 @@ $(document).ready(function() {
             data: { _token: token },
             dataType: 'json'
         }).done(function(data) {
-            window.location.href = (data && data.redirect) ? data.redirect : base_url + '/';
+            window.location.href = (data && data.redirect) ? data.redirect : base_url + '/login';
         }).fail(function(xhr) {
             if (xhr.status === 419) {
                 window.location.href = base_url + '/login?session_expired=1';
             } else {
-                window.location.href = base_url + '/';
+                window.location.href = base_url + '/login';
             }
         });
     }

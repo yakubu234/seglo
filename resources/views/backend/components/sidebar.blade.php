@@ -1490,6 +1490,7 @@
     </li>
     @endcan
 --}}
+{{-- Uninstall removed for Seglo POS.
     @can('security-uninstall')
     <li class="menu-item">
       <a href="{{ route('uninstall.license') }}" class="menu-link">
@@ -1498,6 +1499,7 @@
       </a>
     </li>
     @endcan
+--}}
     @endif
     @can('security-dbbackup')
     @if((int) session('company.company_id') === 1)
